@@ -1,8 +1,8 @@
-import "./01-at-noon.js";
+import "./01-the-long-way.js";
 import "./02-where-they-come-from.js";
 import "./03-the-turning-sky.js";
 import "./04-in-line.js";
-import "./05-only-from-here.js";
+import "./05-as-above-so-below.js";
 import "./06-running-away.js";
 import "./07-upside-down.js";
 import "./08-nine-stars.js";

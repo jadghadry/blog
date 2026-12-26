@@ -44,6 +44,8 @@ Consult these guides before working on related tasks:
 - Everything is drawn and played by code: no pictures, no sound files, no packages.
 - Its answers are signs, and nine of them stand in a ring round a moon. Keep it that way: no letters, no 3 × 3 pad, no torn sheet and no trees.
 - Everything that can be moved must visibly do something. Nothing is there only to distract.
+- Every riddle needs a real puzzle: a rule that shows itself when one plays, and from there every step follows by thinking. Neither moving things at random nor a lazy habit, such as always taking the nearest, may show the answer.
+- In the observatory, the ten things are about equally bright, and none of them covers another.
 - Every riddle is dealt at random. After changing one, check many deals, the hints up to the last one, touch, keyboard, and screens from 320px to 1920px.
 - It must be light on battery, so it only draws when there is something new to see. If something changes without a mouse or a key, call `wake()`. If a scene moves by itself, give it `moves`. If a change doesn't show in where its things are, set `L.fresh`.
 - What never changes in a riddle goes into its `ground`, which is drawn once and then copied. After changing how something is drawn, measure it in Safari and Firefox too: what is cheap in Chrome can be slow there.

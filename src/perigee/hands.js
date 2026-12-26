@@ -73,7 +73,7 @@ cv.addEventListener("pointermove", (e) => {
     const p = onSheet(x, y) ? L.pick(x, y, 5 / V.scale) : null;
     cv.style.cursor = !p
       ? "default"
-      : p.d.tap
+      : p.d.tap || p.d.walk
         ? "pointer"
         : p.mv === "dial"
           ? p.d.axis === "y"
@@ -100,7 +100,8 @@ export const Keys = (() => {
     x = 0,
     y = 0,
     held = false,
-    rest = 0;
+    rest = 0,
+    wait = 0;
   const down = new Set(),
     fresh = new Set(),
     late = new Set(),
@@ -108,7 +109,7 @@ export const Keys = (() => {
   const home = () => {
     const h = p.hull,
       b = h.box;
-    if (h === ANYWHERE) return p.mv === "turn" ? [220, 0] : [0, 0];
+    if (h === ANYWHERE) return p.mv === "turn" ? [220, 0] : [p.X, p.Y];
     const a = p.R * RAD;
     let u = (b[0] + b[2]) / 2,
       v = (b[1] + b[3]) / 2;
@@ -227,7 +228,8 @@ export const Keys = (() => {
       p.lift = Math.max(p.lift, 0.55);
       const f = (down.has("Shift") ? 5 : 1) * (fresh.size ? Math.max(dt, 0.028) : dt),
         dx = (down.has("ArrowRight") ? 1 : 0) - (down.has("ArrowLeft") ? 1 : 0),
-        dy = (down.has("ArrowDown") ? 1 : 0) - (down.has("ArrowUp") ? 1 : 0);
+        dy = (down.has("ArrowDown") ? 1 : 0) - (down.has("ArrowUp") ? 1 : 0),
+        pressed = fresh.size > 0;
       late.forEach((q) => down.delete(q));
       late.clear();
       fresh.clear();
@@ -237,6 +239,12 @@ export const Keys = (() => {
       }
       rest = 0;
       if (p.mv === "door") return;
+      if (p.d.walk) {
+        // from place to place: one step for every press, and more while the key is held down
+        if (!pressed && (wait -= dt) > 0) return;
+        wait = pressed ? 0.34 : 0.11;
+        return p.d.walk(p, now.L, dx, dy);
+      }
       take();
       if (!now.L.hand) return;
       if (p.mv === "turn") {
@@ -249,7 +257,10 @@ export const Keys = (() => {
         x += dx * f * 150;
         y += dy * f * 150;
       }
+      const at = [p.x, p.y];
       now.L.drag(x, y);
+      // what can be held anywhere, and has jumped to another place, takes the keyboard with it
+      if (p.hull === ANYWHERE && (p.x !== at[0] || p.y !== at[1])) [x, y] = [p.x, p.y];
     },
   };
   return me;

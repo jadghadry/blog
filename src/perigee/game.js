@@ -330,6 +330,9 @@ const NEWS = {
   bell(x, y, v) {
     Sound.bell(24 + v, 0.04, 0, 1.6);
   },
+  note(x, y, v) {
+    Sound.note(v);
+  },
 };
 const step = (dt) => {
   now.time += dt * tide;

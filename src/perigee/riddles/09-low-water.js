@@ -203,6 +203,7 @@ riddle(
           const land = landAt(G, W, H, X0, Y0, c, () => 0);
           Object.assign(d, { at: m, land, shore: edge(G, 0), foam: [edge(G, -0.045), edge(G, -0.1)] });
         }
+        P.k.imageSmoothingEnabled = false; // steps this small can't be seen, and Firefox is a fifth faster
         depth.put(P, L.view, 0, deep, ...m);
         P.k.globalCompositeOperation = "lighter";
         ground.put(P, L.view, lines, (P) => lines(P, 1.2, 0.34));

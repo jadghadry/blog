@@ -198,7 +198,7 @@ export class Level {
       this.tell("set", ...d.home);
       set = true;
     }
-    d.drop?.(p, this);
+    d.drop?.(p, this, h);
     return { p, tapped, set, far: h.far };
   }
   /** arranges the picture so that part n of the answer can be read (hints use this) */

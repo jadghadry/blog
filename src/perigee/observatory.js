@@ -1,8 +1,9 @@
 import { SLOW } from "./clock.js";
 import { RAD, REDUCED, clamp, lerp, mod, range, rng, smooth } from "./math.js";
 import { Still, curveOf, ticks } from "./pen.js";
+import { glint } from "./riddles/shared.js";
 import { Save } from "./save.js";
-import { NONE, all, bar, blob, box, crescent, disc, line, oval, polar, poly, rbox } from "./shapes.js";
+import { NONE, all, blob, box, crescent, disc, line, oval, polar, poly, rbox } from "./shapes.js";
 import { NAMES, sign } from "./signs.js";
 import { RIDDLES, dark, thing } from "./stage.js";
 import { V, fx, now } from "./state.js";
@@ -176,6 +177,16 @@ const bright = (P, s, w = 8) => {
   P.ink(s);
 };
 const still = (v) => (REDUCED ? 0 : v);
+/** from the sun through the stars to the moon */
+const WAY = [
+  [-52, 46],
+  [-74, -42],
+  [-14, -18],
+  [2, -84],
+  [58, -46],
+  [20, 26],
+  [66, 66],
+];
 const tube = all(box(-176, -34, 330, 68), box(154, -42, 30, 84)),
   chart = poly([
     [-128, 30],
@@ -184,54 +195,77 @@ const tube = all(box(-176, -34, 330, 68), box(154, -42, 30, 84)),
     [-92, -38],
   ]),
   card = rbox(-92, -52, 184, 104, 5),
-  nine = range(0, 9).map((i) => polar(62, i * 40 + 14));
+  nine = range(0, 9).map((i) => polar(62, i * 40 + 14)),
+  hexagon = poly(range(0, 6).map((i) => polar(22, i * 60))),
+  /** the cells of a small honeycomb: the one in the middle, then the six round it */
+  comb = [[[0, 0], -1], ...range(0, 6).map((k) => [polar(38, 30 + k * 60), k])];
 
 /** [what a finger can hit, x, y, where the little moon goes, how it looks] */
 const THINGS = [
-  // the sun, with a moon in front of it
+  // a line that finds its way from the sun through the stars to a little moon
   [
-    disc(0, 0, 74),
-    ...[-236, -192],
-    [56, -50],
+    box(-100, -100, 190, 192),
+    ...[-236, -172],
+    [88, -84],
     (P, t) => {
-      P.pool(0.9, 0, 0, 104);
-      for (let i = 0; i < 24; i++) {
-        const a = i * 15 + Math.sin(i * 5) * 5,
-          r = 60 + ((i * 37) % 30) + Math.sin(t * 0.7 + i) * 5;
-        P.ink(poly([polar(40, a - 4), polar(r, a), polar(40, a + 4)]));
+      const [sun, ...stars] = WAY,
+        moon = stars.pop(),
+        u = Math.min(1, mod(t * 0.05 + 0.75, 1) * 1.6) * (WAY.length - 1),
+        n = Math.min(Math.floor(u), WAY.length - 2),
+        [from, to] = WAY.slice(n),
+        way = [...WAY.slice(0, n + 1), [lerp(from[0], to[0], u - n), lerp(from[1], to[1], u - n)]];
+      P.line(13, way, "paper");
+      P.line(3.6, way);
+      stars.forEach(([x, y], i) => {
+        P.paper(disc(x, y, 13));
+        if (i < u - 1) P.ink(glint, x, y, 0, 0.8);
+        else P.ring(x, y, 7, 2.6);
+      });
+      // the sun is only an outline, like the moon: it must not outshine the other things
+      P.paper(disc(...sun, 42));
+      P.tone(0.16, disc(...sun, 20));
+      P.ring(...sun, 20, 2.6);
+      for (let i = 0; i < 12; i++) {
+        const r = (i % 2 ? 34 : 39) + Math.sin(t * 0.7 + i) * 1.6;
+        P.line(2.4, [polar(27, i * 30, ...sun), polar(r, i * 30, ...sun)]);
       }
-      const moon = disc(3, 0, 40);
-      P.ink(disc(0, 0, 44));
-      P.lift(1, disc(0, 0, 44));
-      P.paper(moon);
-      P.lift(0, moon);
+      P.paper(disc(...moon, 25));
+      P.ring(...moon, 20, 2.6);
+      P.ink(crescent(20, 18, 9), ...moon);
     },
   ],
-  // meteors
+  // meteors, and all of them come from the same place: there lies the little moon
   [
-    all(bar(-96, 74, 100, -84, 60), box(-60, -60, 140, 120)),
-    ...[-54, -254],
-    [96, -72],
+    poly([
+      [14, -26],
+      [-196, 8],
+      [-226, 50],
+      [-218, 142],
+      [-112, 172],
+      [22, 22],
+    ]),
+    ...[112, -316],
+    [0, 0],
     (P, t) =>
       [
-        [-20, 0, 128, 3],
-        [30, 44, 96, 2],
-        [36, -34, 74, 4],
-      ].forEach(([x, y, l, n], i) => {
+        [148, 56, 128, 3],
+        [126, 62, 88, 2],
+        [168, 50, 98, 4],
+      ].forEach(([a, s, l, n], i) => {
         const u = Math.min(1, mod(t * 0.3 + i * 0.37, 1) * 1.7),
           z = REDUCED ? 1 : Math.sin(Math.PI * u);
-        P.at(x, y, 142 + i * 6, () =>
+        P.at(0, 0, a, () =>
           P.alpha(0.35 + 0.65 * z, () => {
             P.ink(
               poly([
-                [-l * 0.5, -0.8],
-                [l * 0.5, -5],
-                [l * 0.5 + 8, 0],
-                [l * 0.5, 5],
-                [-l * 0.5, 0.8],
+                [s, -0.8],
+                [s + l, -5],
+                [s + l + 8, 0],
+                [s + l, 5],
+                [s, 0.8],
               ]),
             );
-            for (let j = 0; j < n; j++) P.dot(l * 0.5 + 20 + j * 12, 0, 3.6);
+            for (let j = 0; j < n; j++) P.dot(s + l + 20 + j * 12, 0, 3.6);
           }),
         );
       }),
@@ -302,37 +336,24 @@ const THINGS = [
       });
     },
   ],
-  // a globe full of stars
+  // a mirror like a honeycomb, hanging from the dome: what lies opposite lights up together
   [
-    all(disc(0, -52, 54), box(-40, -14, 80, 18)),
-    ...[356, 102],
-    [60, -96],
+    box(-62, -92, 124, 152),
+    ...[334, -82],
+    [-52, -46],
     (P, t) => {
-      const ball = disc(0, -56, 44);
-      dim(
-        P,
-        poly([
-          [-32, 1],
-          [32, 1],
-          [11, -14],
-          [-11, -14],
-        ]),
-        0.5,
-        4,
-      );
-      dim(P, ball, 0.04, 4.6);
-      P.clip(ball, () =>
-        P.at(0, -56, () => {
-          for (const x of [14, 32]) P.line(1.6, oval(0, 0, x, 44), 0.5);
-          P.line(1.6, oval(0, 0, 44, 11), 0.5);
-          for (let i = 0; i < 26; i++) {
-            const y = ((i * 29) % 73) - 36,
-              a = i * 2.4 + t * 0.25;
-            P.dot(Math.sin(a) * Math.sqrt(1500 - y * y) * 0.92, y, Math.cos(a) > 0 ? 2.5 : 1.3);
-          }
-        }),
-      );
-      P.ring(0, -56, 50, 1.8);
+      P.line(2.2, [
+        [-19, -52],
+        [0, -91],
+        [19, -52],
+      ]);
+      for (const [q] of comb) P.line(9, hexagon, "paper", ...q);
+      for (const [q, k] of comb) {
+        const u = k < 0 ? 1 : smooth(0.25, 0.75, 0.5 + 0.5 * Math.sin(t * 0.5 + (k % 3) * 2.1));
+        P.paper(hexagon, ...q);
+        P.line(2.4, hexagon, "ink", ...q, 0, 0.88);
+        if (u) P.ink(hexagon, ...q, 0, u);
+      }
     },
   ],
   // starlight, taken apart into bands
@@ -482,7 +503,7 @@ const THINGS = [
   // the wheel of a secret writing
   [
     disc(0, 0, 60),
-    ...[234, 42],
+    ...[310, 42],
     [46, -46],
     (P, t) => {
       const some = ["star", "boat", "bolt", "ring", "drop", "bell", "sun", "eye", "bird"].map((n) => NAMES.indexOf(n));

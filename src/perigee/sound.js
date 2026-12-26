@@ -264,6 +264,10 @@ export const Sound = (() => {
     sign(n) {
       bell(key + 12 + deg(n), 0.06, 0, 2);
     },
+    /** and so has each star: the higher it stands, the higher it sounds */
+    note(n) {
+      bell(key + 24 + deg(n), 0.036, 0, 1.4);
+    },
     set(v = 1) {
       bell(key + 24 + deg(Math.floor(Math.random() * 6)), 0.036 * v, 0.02, 1.3);
       hiss(2400, 1500, 0.34, 0.002, 0.05, 2.4);

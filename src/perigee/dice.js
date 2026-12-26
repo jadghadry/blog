@@ -37,15 +37,15 @@ export const dotted = (R, n, gap, { x0, y0, x1, y1 }) => {
   for (let i = 0; i < n; i++) {
     let best = null,
       far = -1;
-    for (let t = 0; t < 160; t++) {
+    for (let t = 0; t < 160 && far < 1.12; t++) {
       const x = R.at(x0, x1),
-        y = R.at(y0, y1),
-        d = Math.min(1e9, ...o.map((p) => hyp(p[0] - x, p[1] - y) / gap));
+        y = R.at(y0, y1);
+      let d = 1e9;
+      for (const p of o) if ((d = Math.min(d, hyp(p[0] - x, p[1] - y) / gap)) <= far) break;
       if (d > far) {
         far = d;
         best = [x, y];
       }
-      if (d >= 1.12) break;
     }
     o.push(best);
   }
@@ -62,8 +62,10 @@ export const deal = (i, seed = mingle(Save.seed, i, Save.deals[i] | 0)) => {
   for (let t = 0; ; t++)
     try {
       const R = dice(seed + t * 7919, not);
-      return { name, say, nine: R.nine, ...make(R) };
+      const riddle = make(R);
+      // mixed again, so that their order round the moon says nothing about the answer
+      return { name, say, nine: R.shuffle(R.nine), ...riddle };
     } catch (e) {
-      if (t > 80) throw e;
+      if (t > 500) throw e;
     }
 };
