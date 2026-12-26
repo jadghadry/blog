@@ -5,7 +5,7 @@ import { ANYWHERE, NIGHT, riddle, thing } from "../stage.js";
 import { dotPath, glint } from "./shared.js";
 
 const STEPS = 520, // the comet's way is cut into this many
-  TAIL = 120,
+  TAIL = REDUCED ? STEPS : 120, // a comet that may not fly shows all of its way at once
   hills = poly([
     [-560, 430],
     ...spline(
@@ -74,12 +74,12 @@ riddle(
       nine,
       bg(P, L) {
         const r = L.ps[0].R,
-          n = Math.floor((REDUCED ? 1.2 : mod(L.t / 11, 1) * 1.2) * STEPS),
+          n = REDUCED ? STEPS - 1 : Math.floor(mod(L.t / 11, 1) * 1.2 * STEPS),
           past = Math.max(0, n - STEPS) / TAIL;
         P.at(...C, r, () => {
           P.ink(dust);
           stars.forEach(([x, y], i) => {
-            const f = seq.includes(i) ? smooth(52, 0, Math.abs(n - when[i])) : 0;
+            const f = !seq.includes(i) ? 0 : REDUCED ? 1 : smooth(52, 0, Math.abs(n - when[i]));
             P.ink(glint, x, y);
             P.dot(x, y, 8);
             if (f > 0.02) {
@@ -92,7 +92,7 @@ riddle(
             tail = way.slice(Math.max(0, n - TAIL), head);
           for (let i = 6; i < tail.length; i += 6) {
             const e = 1 - (tail.length - i) / TAIL - past;
-            if (e > 0.03) P.line(1.5 + 9 * e * e, tail.slice(i - 6, i + 1), clamp(e * 0.9));
+            if (e > 0.03) P.line(1.5 + 9 * e * e, tail.slice(i - 6, i + 1), clamp(e * 0.9, REDUCED ? 0.5 : 0));
           }
           if (n < STEPS) P.dot(...way[n], 8.5);
         });
