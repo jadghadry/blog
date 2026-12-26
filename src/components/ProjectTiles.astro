@@ -26,7 +26,7 @@ const leadSizes = projects.length > 1 ? coverSizes.lead : coverSizes.full;
             {cover && <Image src={cover} alt="" priority={large} sizes={large ? leadSizes : coverSizes.small} />}
           </div>
           <Heading>
-            <a href={entryUrl(project)}>{title}</a>
+            <a href={entryUrl(project)} target="_blank">{title}</a>
           </Heading>
           <p>{description}</p>
         </li>

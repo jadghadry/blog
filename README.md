@@ -26,7 +26,7 @@ Write here.
 - A project that needs no page of its own, such as a game, is a `.yaml` file with the same lines and a `link` to where it is. See `perigee.yaml`.
 - **Posts** only need a title, a description and a date.
 
-Headings (`##` and `###`) become the contents beside the text on laptops. Keep pictures next to the post. Phones get a smaller version automatically.
+Headings (`##` and `###`) become the contents beside the text on laptops. Keep pictures next to the post. Phones get a smaller version automatically. Links to other pages open in a new tab by themselves.
 
 All of Markdown works. These are worth knowing:
 

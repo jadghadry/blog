@@ -7,7 +7,7 @@ export const site = {
   hello: "Hi, I’m Jad.",
   /** Under the hello on the front page, and in search results. An &nbsp; keeps two words on one line. */
   about:
-    'Co-founder & CTO of <a href="https://augment.lu">Augment</a>. I&nbsp;create software that makes buildings think. This is where I&nbsp;share my projects, ideas, and random thoughts.',
+    'Co-founder & CTO of <a href="https://augment.lu" target="_blank">Augment</a>. I&nbsp;create software that makes buildings think. This is where I&nbsp;share my projects, ideas, and random thoughts.',
 };
 
 /** The same as plain text, for search results and the feed. */

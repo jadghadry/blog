@@ -26,7 +26,7 @@ export async function getEntryPaths<C extends Collection>(collection: C, others:
 export const entryUrl = (entry: CollectionEntry<Collection>) =>
   elsewhere(entry) ?? `/${entry.collection}/${entry.id}/`;
 
-/** Lets the browser grow a project's tile into the cover on its page. */
+/** Lets a project's picture glide to its place on the next page. */
 export const coverTransition = (project: CollectionEntry<"projects">) =>
   `view-transition-name: cover-${project.id.replaceAll("/", "-")}`;
 

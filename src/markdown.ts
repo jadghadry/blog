@@ -61,6 +61,13 @@ export const extras: HtmlPlugin = {
         page.wrapNode(table, tag("div", { class: "table", tabindex: "0" }, []));
       },
     },
+    {
+      // A link to another page opens in a new tab. A footnote's link stays in this one.
+      filter: ["a"],
+      visit(link, page) {
+        if (/^(https?:)?\//.test(String(link.properties.href))) page.setProperty(link, "target", "_blank");
+      },
+    },
   ],
 };
 
