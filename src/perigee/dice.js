@@ -24,7 +24,7 @@ const dice = (seed, not) => {
       },
       some: (l, n) => R.shuffle(l).slice(0, n),
     };
-  /** the nine signs round the moon */
+  /** the nine signs of this deal. Their order says nothing yet about where they stand round the moon */
   R.nine = R.some(
     range(0, NAMES.length).filter((i) => !not.includes(NAMES[i])),
     9,
@@ -63,7 +63,8 @@ export const deal = (i, seed = mingle(Save.seed, i, Save.deals[i] | 0)) => {
     try {
       const R = dice(seed + t * 7919, not);
       const riddle = make(R);
-      // mixed again, so that their order round the moon says nothing about the answer
+      // round the moon they are mixed again, so that their places say nothing about the answer.
+      // Where the places are the riddle, it returns the signs itself, as `nine`, in the right order
       return { name, say, nine: R.shuffle(R.nine), ...riddle };
     } catch (e) {
       if (t > 500) throw e;

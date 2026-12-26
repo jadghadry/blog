@@ -33,6 +33,8 @@ riddle(
     const K = R.int(4, 6),
       C = [0, -26],
       stars = range(0, 9).map((i) => polar(232 + R.at(-8, 8), i * 40 + R.at(-2, 2))),
+      /** the sign of each star. In this order they also stand round the moon, and that is the riddle */
+      { nine } = R,
       /** which star is within d of p */
       by = (p, d) => stars.findIndex((s) => hyp(s[0] - p[0], s[1] - p[1]) < d);
     let way, seq;
@@ -68,7 +70,8 @@ riddle(
       pol: 1,
       stars: 0,
       moves: FAST,
-      code: seq.map((i) => R.nine[i]),
+      code: seq.map((i) => nine[i]),
+      nine,
       bg(P, L) {
         const r = L.ps[0].R,
           n = Math.floor((REDUCED ? 1.2 : mod(L.t / 11, 1) * 1.2) * STEPS),
@@ -101,7 +104,7 @@ riddle(
             f = 1 + 56 / hyp(u, v),
             at = [C[0] + u * f, C[1] + v * f];
           P.paper(disc(...at, 31));
-          P.sign(R.nine[i], ...at, 46);
+          P.sign(nine[i], ...at, 46);
         });
       },
       over(P) {
