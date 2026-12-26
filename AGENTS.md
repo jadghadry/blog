@@ -28,6 +28,8 @@ Consult these guides before working on related tasks:
 - Minimal means few parts, each one designed: consistent, clear, lean and clean. It does not mean bare.
 - Black, white and grey with one accent. The projects' pictures bring the rest of the colour.
 - No logo and no icon. The header says `jadghadry`. The footer says `© jadghadry` and has one link, RSS. It is a little taller than the header, and taller still on tablets and laptops.
+- The header stays at the top of the window, except with very large text or in a tiny window. A thin grey line appears under it when the page starts to move. The contents, and any heading you jump to, stop below it: `--clear` in `src/styles/global.css` is that distance.
+- After changing styles, check the built site too, not only the dev server. The build rewrites the CSS, and that can break it. Safari 17 is worth a look as well.
 - Everything is in one font, DM Mono. Titles are in its medium weight.
 - A title gets one thin grey line under it, with the same space above and below, and nothing else: no separators between sections, no accent.
 - On an entry's page, the date, the title and the description are equally far apart.

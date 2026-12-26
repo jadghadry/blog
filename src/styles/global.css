@@ -37,6 +37,7 @@
   --section: clamp(3.5rem, 2.5rem + 4.5vw, 6rem);
   --page: 66rem;
   --radius: 0.875rem;
+  --clear: calc(max(0.5em, env(safe-area-inset-top)) + 4.3em); /* how far down is clear of the header, with some air */
 
   /* Code: light on dark in both themes */
   --code-line: #2c2e33;
@@ -62,6 +63,13 @@
   }
 }
 
+/* Worked out once, for the whole page. In em, because there, Safari takes a rem for 16px. */
+@property --clear {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 /* Page */
 
 * {
@@ -78,7 +86,7 @@ html {
   word-spacing: -0.12em;
   color: var(--ink);
   background: var(--paper);
-  scroll-padding-top: 2.5rem; /* a heading you jump to stops level with the contents */
+  scroll-padding-top: var(--clear); /* a heading you jump to stops level with the contents */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
@@ -207,8 +215,42 @@ body > :is(header, footer) {
   column-gap: 1.5rem;
 }
 
+/*
+  The header stays at the top while its words fit on one line. In a tiny window, or with very large text,
+  it would take too much of the screen: there, `top` lies far above it, and the header scrolls away.
+*/
 body > header {
+  position: sticky;
+  top: min(0px, (100svmin - 16.4rem) * 999);
+  z-index: 1;
   padding-top: max(0.5rem, env(safe-area-inset-top));
+  background: var(--paper);
+  view-transition-name: header; /* it also stays above a picture that grows into place */
+  animation: underline 1ms linear both;
+
+  /* Paper doesn't scroll. */
+  @media print {
+    position: static;
+    animation: none;
+  }
+}
+
+@keyframes underline {
+  to {
+    box-shadow: 0 1px var(--line);
+  }
+}
+
+/*
+  Its line appears when the page starts to move. Browsers that can't do that always show it.
+  This stands apart on purpose: the build would join it with the animation above into one line that no browser
+  understands, and inside the rule, Safari 17 would drop the whole rule.
+*/
+@supports (animation-timeline: scroll()) {
+  body > header {
+    animation-timeline: scroll();
+    animation-range: 0 1.75rem;
+  }
 }
 
 body > footer {
@@ -538,11 +580,11 @@ article > .picture,
 
   .contents {
     position: sticky;
-    top: 2.5rem;
+    top: var(--clear);
     display: flex;
     flex-direction: column;
     grid-area: 1 / 2 / span 3;
-    max-height: calc(100svh - 2.5rem);
+    max-height: calc(100svh - var(--clear));
     font-size: var(--small);
   }
 
@@ -995,6 +1037,12 @@ article > .picture,
   ::view-transition-group(*) {
     animation-duration: 0.28s;
     animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* The header keeps its own width, or it would stretch when only one of the pages has a scrollbar. */
+  ::view-transition-old(header),
+  ::view-transition-new(header) {
+    width: auto;
   }
 
   ::view-transition-old(*.cover),
