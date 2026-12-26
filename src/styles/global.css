@@ -212,7 +212,7 @@ time {
   color: var(--soft);
 }
 
-/* Header and footer, equally slim. Padding keeps every link at least 44px tall. */
+/* Header and footer. Padding keeps every link at least 44px tall. */
 
 body > :is(header, footer) {
   display: flex;
@@ -227,7 +227,7 @@ body > header {
 }
 
 body > footer {
-  padding-block: 0.25rem max(0.25rem, env(safe-area-inset-bottom));
+  padding-block: 0.75rem max(0.75rem, env(safe-area-inset-bottom));
   background: var(--wash);
 }
 
