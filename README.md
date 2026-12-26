@@ -78,6 +78,10 @@ The game is `src/perigee/`: plain JavaScript, no packages. Its page is `src/page
 | `pnpm astro dev stop`     | Stops it if it's running in the background                              |
 | `pnpm build`              | Builds the finished site into `dist/`                                   |
 
+## Count visits
+
+Vercel does it, without cookies. The numbers are in the project's Analytics tab on vercel.com. Every page needs `<Analytics />` at its end: the blog's pages get it from `src/layouts/Base.astro`, and the game's page has its own.
+
 ## Change the look
 
 Colours, type sizes and spacing are set once, at the top of `src/styles/global.css`. To try another accent, change `--accent` there for light and dark.

@@ -23,7 +23,7 @@ Consult these guides before working on related tasks:
 ## This project
 
 - English only. No translations or i18n.
-- Phone-first. On the blog's own pages, the only JavaScript marks the current section in the contents and copies code. Add more only when a feature needs it.
+- Phone-first. On the blog's own pages, the only JavaScript marks the current section in the contents, copies code and counts visits. Add more only when a feature needs it.
 - Phones don't show the contents.
 - Minimal means few parts, each one designed: consistent, clear, lean and clean. It does not mean bare.
 - Black, white and grey with one accent. The projects' pictures bring the rest of the colour.

@@ -1,5 +1,6 @@
 ---
 import "../../perigee/style.css";
+import Analytics from "@vercel/analytics/astro";
 import { Font } from "astro:assets";
 import { getEntry } from "astro:content";
 import { site } from "../../site";
@@ -84,5 +85,6 @@ const { description } = (await getEntry("projects", "perigee"))!.data;
     <script>
       import "../../perigee/main.js";
     </script>
+    <Analytics />
   </body>
 </html>

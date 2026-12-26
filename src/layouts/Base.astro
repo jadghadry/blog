@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Analytics from "@vercel/analytics/astro";
 import { Font } from "astro:assets";
 import { aboutText, site } from "../site";
 
@@ -55,5 +56,6 @@ const nav = [
         <a href="/rss.xml">RSS</a>
       </div>
     </footer>
+    <Analytics />
   </body>
 </html>
