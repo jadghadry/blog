@@ -192,6 +192,7 @@ a {
 }
 
 time {
+  display: block;
   font-size: var(--small);
   color: var(--soft);
 }
@@ -496,8 +497,9 @@ article {
   padding-top: clamp(1.75rem, 0.5rem + 5vw, 5rem);
 }
 
+/* From letter to letter, the title has as much space above it as below it. */
 article > header {
-  margin-top: 0.4rem;
+  margin-top: 1.0625rem;
 }
 
 article > header h1 {
