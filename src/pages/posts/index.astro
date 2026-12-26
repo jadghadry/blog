@@ -17,7 +17,7 @@ const years = Object.entries(byYear).reverse();
   {
     years.map(([year, posts = []]) => (
       <Section title={year}>
-        <PostList posts={posts} dateFormat={{ day: "numeric", month: "short" }} />
+        <PostList posts={posts} />
       </Section>
     ))
   }

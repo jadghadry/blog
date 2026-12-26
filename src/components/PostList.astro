@@ -5,10 +5,9 @@ import EntryDate from "./EntryDate.astro";
 
 interface Props {
   posts: CollectionEntry<"posts">[];
-  dateFormat?: Intl.DateTimeFormatOptions;
 }
 
-const { posts, dateFormat } = Astro.props;
+const { posts } = Astro.props;
 ---
 
 <ul class="rows" role="list">
@@ -19,7 +18,7 @@ const { posts, dateFormat } = Astro.props;
           <a href={entryUrl(post)} target="_blank">{post.data.title}</a>
         </h3>
         <p>{post.data.description}</p>
-        <EntryDate date={post.data.date} format={dateFormat} />
+        <EntryDate date={post.data.date} />
       </li>
     ))
   }

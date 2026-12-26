@@ -1,13 +1,13 @@
 ---
 interface Props {
   date: Date;
-  format?: Intl.DateTimeFormatOptions;
+  month?: "short" | "long";
 }
 
-const { date, format = { day: "numeric", month: "short", year: "numeric" } } = Astro.props;
+const { date, month = "short" } = Astro.props;
 ---
 
 <!-- Dates have no time, so they are read as UTC. Local time could shift them by a day. -->
 <time datetime={date.toISOString().slice(0, 10)}>
-  {date.toLocaleDateString("en-GB", { timeZone: "UTC", ...format })}
+  {date.toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month, year: "numeric" })}
 </time>
