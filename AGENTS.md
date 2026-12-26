@@ -33,6 +33,7 @@ Consult these guides before working on related tasks:
 - A section spans the full width: the title, the line, then the list. No second column. If there is a page with all of them, the title is the link to it and has an orange arrow beside it. No "View all".
 - An empty list shows `src/components/Empty.astro`: a simple drawing, a title and a few words in the middle of the screen.
 - Words on the site sound like Jade talking to a friend. No slogans, and no lines that explain the page, such as "Things I've built, newest first."
+- The scrollbar is slim and square, with no background, and nothing on the page moves when it appears.
 - Colours and type sizes are set once, at the top of `src/styles/global.css`. Reuse them.
 - Text keeps a contrast of at least 4.5:1 in light and dark, and every tap target is at least 44px tall.
 - Perigee has no page about it: its tile opens the game. A project like that is a `.yaml` file with a `link`.

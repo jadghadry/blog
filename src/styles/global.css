@@ -16,6 +16,7 @@
   --wash: #f3f4f5; /* behind code, the footer and missing pictures */
   --accent: #cb3911;
   --tint: #fdf1ec; /* behind a note */
+  --bar: color-mix(in srgb, currentColor 45%, transparent); /* the scrollbar: lighter than the text next to it */
 
   /* Type: one size for each job. Titles, links and buttons use the mono font. */
   --display: clamp(2.125rem, 1.25rem + 4.6vw, 4.5rem); /* the hello on the front page */
@@ -96,19 +97,59 @@ body {
   overflow-wrap: break-word;
 }
 
-/* Clears a phone's notch, and centres the page once there is room to spare. */
+/*
+  Clears a phone's notch, and centres the page in the window once there is room to spare.
+  A scrollbar takes its width from the space on the right, so nothing moves when it appears.
+*/
 body > * {
-  padding-inline: max(
+  --window: 100vw;
+  --side: max(
     var(--gutter),
     env(safe-area-inset-left),
     env(safe-area-inset-right),
-    (100% - var(--page)) / 2
+    (var(--window) - var(--page)) / 2
   );
+  padding-inline: var(--side) calc(var(--side) + 100% - var(--window));
+
+  /* Safari would print with the width of the window instead of the paper. */
+  @media print {
+    --window: 100%;
+  }
 }
 
 main {
   flex: 1;
   padding-bottom: var(--section);
+}
+
+/* The scrollbar: slim and square, with nothing behind it. Phones and high-contrast themes keep their own. */
+
+@media (pointer: fine) and (forced-colors: none) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--bar);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, currentColor 70%, transparent);
+  }
+
+  /* Clear of a code block's round corners. */
+  .code pre::-webkit-scrollbar-track {
+    margin-inline: 1.25rem;
+  }
+
+  /* Firefox only takes a colour and a thinner size. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--bar) transparent;
+      scrollbar-width: thin;
+    }
+  }
 }
 
 ::selection {
