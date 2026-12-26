@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { entryUrl } from "../entries";
+import EntryDate from "./EntryDate.astro";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+  dateFormat?: Intl.DateTimeFormatOptions;
+}
+
+const { posts, dateFormat } = Astro.props;
+---
+
+<ul class="rows" role="list">
+  {
+    posts.map((post) => (
+      <li>
+        <h3>
+          <a href={entryUrl(post)}>{post.data.title}</a>
+        </h3>
+        <p>{post.data.description}</p>
+        <EntryDate date={post.data.date} format={dateFormat} />
+      </li>
+    ))
+  }
+</ul>

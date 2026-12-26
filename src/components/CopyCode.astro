@@ -1,0 +1,16 @@
+<script>
+  // Puts a Copy button on every code block. Browsers only allow copying on https and on localhost.
+  if (navigator.clipboard) {
+    for (const code of document.querySelectorAll(".code pre")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Copy";
+      button.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(code.textContent!);
+        button.textContent = "Copied";
+        setTimeout(() => (button.textContent = "Copy"), 2000);
+      });
+      code.before(button);
+    }
+  }
+</script>

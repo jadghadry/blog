@@ -1,0 +1,87 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+// Sub-headings go under the heading before them.
+const sections: (MarkdownHeading & { parts: MarkdownHeading[] })[] = [];
+for (const heading of Astro.props.headings) {
+  if (heading.depth === 2) sections.push({ ...heading, parts: [] });
+  if (heading.depth === 3) sections.at(-1)?.parts.push(heading);
+}
+---
+
+{
+  sections.length > 0 && (
+    <>
+      <nav class="contents" aria-label="Contents">
+        <p>Contents</p>
+        <ol role="list">
+          {sections.map(({ slug, text, parts }) => (
+            <li>
+              <a href={`#${slug}`}>{text}</a>
+              {parts.length > 0 && (
+                <ol role="list">
+                  {parts.map((part) => (
+                    <li>
+                      <a href={`#${part.slug}`}>{part.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <script>
+        const page = document.documentElement;
+        const list = document.querySelector<HTMLElement>(".contents > ol")!;
+        const links = [...list.querySelectorAll("a")];
+        const headings = links.map(({ hash }) => document.getElementById(decodeURIComponent(hash.slice(1)))!);
+        let marked: HTMLAnchorElement | undefined;
+        let stop = NaN; // where the page stops after a click
+
+        function mark(link?: HTMLAnchorElement) {
+          if (link === marked) return;
+          marked?.removeAttribute("aria-current");
+          link?.setAttribute("aria-current", "location");
+          marked = link;
+          // A list taller than the screen scrolls along.
+          if (link) list.scrollTop = link.offsetTop - list.clientHeight / 2;
+        }
+
+        const measure = () => ({
+          tops: headings.map((heading) => heading.getBoundingClientRect().top),
+          line: parseFloat(getComputedStyle(page).scrollPaddingTop), // where a clicked heading lands
+          end: page.scrollHeight - innerHeight,
+        });
+
+        /** Marks the section being read: the last one whose heading has passed the line. */
+        function follow() {
+          if (!list.offsetParent) return; // phones don't show the contents
+          if (Math.abs(scrollY - stop) < 2) return; // a clicked section stays marked until the reader scrolls
+          stop = NaN;
+          const { tops, line, end } = measure();
+          // If the page ends before the last heading gets that far, the line moves down to meet it.
+          const short = Math.max(0, tops.at(-1)! + scrollY - end - line);
+          const passed = tops.filter((top) => top <= line + 1 + short * (scrollY / end));
+          mark(links[passed.length - 1]);
+        }
+
+        addEventListener("scroll", follow, { passive: true });
+        addEventListener("resize", follow);
+        follow();
+
+        links.forEach((link, index) => {
+          link.addEventListener("click", () => {
+            const { tops, line, end } = measure();
+            stop = Math.min(end, scrollY + tops[index] - line);
+            mark(link);
+          });
+        });
+      </script>
+    </>
+  )
+}

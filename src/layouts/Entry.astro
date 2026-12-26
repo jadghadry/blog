@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import { type CollectionEntry, render } from "astro:content";
+import Contents from "../components/Contents.astro";
+import CopyCode from "../components/CopyCode.astro";
+import EntryDate from "../components/EntryDate.astro";
+import { coverSizes, coverTransition } from "../entries";
+import Base from "./Base.astro";
+
+interface Props {
+  entry: CollectionEntry<"posts"> | CollectionEntry<"projects">;
+}
+
+const { entry } = Astro.props;
+const { title, description, date } = entry.data;
+const { Content, headings } = await render(entry);
+---
+
+<Base title={title} description={description}>
+  <article>
+    <EntryDate date={date} format={{ day: "numeric", month: "long", year: "numeric" }} />
+    <header>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    {
+      entry.collection === "projects" && entry.data.cover && (
+        <div class="picture" style={coverTransition(entry)}>
+          <Image src={entry.data.cover} alt={entry.data.coverAlt} priority sizes={coverSizes.full} />
+        </div>
+      )
+    }
+    <Contents headings={headings} />
+    <div class="prose">
+      <Content />
+    </div>
+    {entry.body?.includes("```") && <CopyCode />}
+  </article>
+  <slot />
+</Base>

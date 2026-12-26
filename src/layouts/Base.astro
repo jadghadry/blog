@@ -1,0 +1,59 @@
+---
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import { aboutText, site } from "../site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = aboutText } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { label: "Projects", href: "/projects/" },
+  { label: "Posts", href: "/posts/" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title ? `${title} · ${site.name}` : site.name}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <!-- No icon. Without this line, browsers would look for one. -->
+    <link rel="icon" href="data:," />
+    <Font cssVariable="--font-text" preload={[{ style: "normal" }]} />
+    <Font cssVariable="--font-mono" preload />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">{site.handle}</a>
+      <nav class="links">
+        {
+          nav.map(({ label, href }) => (
+            <a href={href} aria-current={path === href ? "page" : path.startsWith(href) ? "true" : undefined}>
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <a class="brand" href="/">© {site.handle}</a>
+      <div class="links">
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </footer>
+  </body>
+</html>

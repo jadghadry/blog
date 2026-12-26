@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { coverSizes, coverTransition, entryUrl } from "../entries";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+  /** Show the first project larger than the rest. */
+  lead?: boolean;
+  heading?: "h2" | "h3";
+}
+
+const { projects, lead = false, heading: Heading = "h3" } = Astro.props;
+const leadSizes = projects.length > 1 ? coverSizes.lead : coverSizes.full;
+---
+
+<ul class:list={["tiles", { lead }]} role="list">
+  {
+    projects.map((project, index) => {
+      const { title, description, cover } = project.data;
+      const large = lead && index === 0;
+
+      return (
+        <li>
+          <div class="picture" style={lead ? coverTransition(project) : undefined}>
+            {cover && <Image src={cover} alt="" priority={large} sizes={large ? leadSizes : coverSizes.small} />}
+          </div>
+          <Heading>
+            <a href={entryUrl(project)}>{title}</a>
+          </Heading>
+          <p>{description}</p>
+        </li>
+      );
+    })
+  }
+</ul>

@@ -1,0 +1,1016 @@
+/*
+  The look of the whole site.
+
+  Black, white and grey with one accent. The projects' pictures bring the rest of the colour.
+  Written for phones. On wider screens, an entry gets its contents on the right.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour */
+  --paper: #fff;
+  --ink: #111214;
+  --soft: #585b62; /* descriptions and dates */
+  --line: #e2e3e6;
+  --wash: #f3f4f5; /* behind code, the footer and missing pictures */
+  --accent: #cb3911;
+  --tint: #fdf1ec; /* behind a note */
+
+  /* Type: one size for each job. Titles, links and buttons use the mono font. */
+  --display: clamp(2.125rem, 1.25rem + 4.6vw, 4.5rem); /* the hello on the front page */
+  --page-title: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem); /* Projects, Posts */
+  --title: clamp(1.875rem, 1.45rem + 2vw, 3rem); /* an entry's title */
+  --chapter: clamp(1.4375rem, 1.25rem + 0.8vw, 1.8125rem); /* the headings inside it */
+  --lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); /* the line under a title */
+  --text: clamp(1rem, 0.86rem + 0.5vw, 1.1875rem); /* an entry's text */
+  --heading: 1.5rem; /* section titles */
+  --project: 1.375rem; /* a project's title in a list */
+  --item: 1.125rem; /* a post's title in a list */
+  --note: 0.9375rem; /* dates, captions and footnotes */
+  --small: 0.875rem; /* code, the contents and the links at the top */
+  --label: 0.75rem; /* the small words above contents, notes, tables and code */
+
+  /* Space */
+  --gutter: min(1.25rem, 6vw); /* stays small when a phone's text is large */
+  --section: clamp(3.5rem, 2.5rem + 4.5vw, 6rem);
+  --page: 66rem;
+  --radius: 0.875rem;
+
+  /* Code: light on dark in both themes */
+  --code-line: #2c2e33;
+  --astro-code-background: #17181b;
+  --astro-code-foreground: #e9ebed;
+  --astro-code-token-comment: #a4a7ae;
+  --astro-code-token-punctuation: #a4a7ae;
+  --astro-code-token-keyword: #ff7a52;
+  --astro-code-token-constant: #7cc9d4;
+  --astro-code-token-string: #7cc9d4;
+  --astro-code-token-string-expression: #7cc9d4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101113;
+    --ink: #e9ebed;
+    --soft: #a4a7ae;
+    --line: #2c2e33;
+    --wash: #1a1c1f;
+    --accent: #ff6d42;
+    --tint: #2a1b16;
+  }
+}
+
+/* Page */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  font-family: var(--font-text);
+  font-size: 106.25%; /* 17px, or more if the reader has asked for more */
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-padding-top: 2.5rem; /* a heading you jump to stops level with the contents */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* On iPhones, follow the text size chosen in the iOS settings. */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  html {
+    font: -apple-system-body;
+    font-family: var(--font-text);
+    line-height: 1.6;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow-wrap: break-word;
+}
+
+/* Clears a phone's notch, and centres the page once there is room to spare. */
+body > * {
+  padding-inline: max(
+    var(--gutter),
+    env(safe-area-inset-left),
+    env(safe-area-inset-right),
+    (100% - var(--page)) / 2
+  );
+}
+
+main {
+  flex: 1;
+  padding-bottom: var(--section);
+}
+
+::selection {
+  color: #fff;
+  background: #cb3911;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Type */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.05em; /* its letters and spaces are wide, which shows at these sizes */
+  word-spacing: -0.15em;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a,
+button {
+  font-family: var(--font-mono);
+  font-synthesis-weight: none; /* it has no bold, and a made-up one looks smudged */
+  letter-spacing: -0.04em;
+  word-spacing: -0.15em;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.3em; /* clear of the g and the j */
+}
+
+:is(h1, h2, h3, h4) a {
+  letter-spacing: inherit;
+}
+
+/* Two fonts on one line would push it apart. */
+:is(.intro, .prose) :is(p, li, td, figcaption) a {
+  line-height: 1;
+}
+
+time {
+  font-size: var(--note);
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+
+/* Header and footer. Padding keeps every link at least 44px tall. */
+
+body > :is(header, footer) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+}
+
+body > header {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+body > footer {
+  padding-block: 2rem max(2rem, env(safe-area-inset-bottom));
+  background: var(--wash);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+
+:is(.brand, .links a) {
+  padding-block: 0.6rem;
+  text-decoration: none;
+}
+
+/* At the same size as the name beside them, these words look bigger than it. */
+body > header .links {
+  font-size: var(--small);
+}
+
+.links a {
+  color: var(--soft);
+  text-underline-offset: 0.4em;
+}
+
+.links [aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+/* The top of a page */
+
+.intro {
+  padding-top: clamp(1.75rem, 0.5rem + 5vw, 5rem);
+}
+
+.intro h1 {
+  font-size: var(--page-title);
+  line-height: 1.1;
+}
+
+.hello h1 {
+  max-width: 17ch;
+  font-size: var(--display);
+  line-height: 1.05;
+}
+
+.intro p {
+  max-width: 46rem;
+}
+
+.intro p,
+article > header p {
+  margin-top: 1rem;
+  font-size: var(--lead);
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.intro p a {
+  color: var(--ink);
+}
+
+/* Sections */
+
+section {
+  margin-top: var(--section);
+}
+
+.intro + * {
+  margin-top: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+}
+
+section > h2 {
+  margin-bottom: 0.8rem;
+  font-size: var(--heading);
+}
+
+/* The line under a section's title. A list of posts starts with one of its own. */
+section > .tiles {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+/* A title that leads to a page with more has an arrow. */
+
+section > h2 a {
+  position: relative;
+  text-decoration: none;
+}
+
+section > h2 svg {
+  width: 0.7em;
+  margin-inline-start: 0.35em;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.1;
+  transition: translate 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Tapping right above or below it works too. */
+section > h2 a::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem 0;
+}
+
+/* Lists. The whole row or tile can be tapped, not only its title. */
+
+.rows,
+.tiles {
+  padding: 0;
+  list-style: none;
+}
+
+:is(.rows, .tiles) > li {
+  position: relative;
+}
+
+:is(.rows, .tiles) a {
+  text-decoration: none;
+}
+
+:is(.rows, .tiles) a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+:is(.rows, .tiles) a:focus-visible {
+  outline: none;
+}
+
+:is(.rows, .tiles) a:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+:is(.rows, .tiles) p {
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+/* Posts */
+
+.rows h3 {
+  font-size: var(--item);
+}
+
+.rows > li {
+  display: grid;
+  column-gap: 2rem;
+  row-gap: 0.3rem;
+  padding-block: 1.125rem;
+  border-top: 1px solid var(--line);
+}
+
+.rows > li:first-child {
+  padding-top: 0.85rem; /* as much space below the title's line as above it */
+}
+
+/* Projects */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  gap: 1.75rem 1rem;
+}
+
+.tiles :is(h2, h3) {
+  margin-block: 0.875rem 0.25rem;
+  font-size: var(--project);
+}
+
+.lead > :first-child {
+  grid-column: 1 / -1;
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: clip;
+  background: var(--wash);
+  border-radius: var(--radius);
+  view-transition-class: cover;
+}
+
+.picture img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lead > :first-child .picture,
+article > .picture {
+  aspect-ratio: 4 / 3;
+}
+
+/* A page with nothing on it yet: a drawing and a few words in the middle of the screen */
+
+main:has(> .empty) {
+  display: flex;
+  flex-direction: column;
+}
+
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.empty svg {
+  width: clamp(6rem, 60svh - 8rem, 15rem); /* smaller when a phone is turned */
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.empty .thread {
+  stroke-width: 1.4;
+}
+
+.empty .cursor {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+}
+
+.empty h2 {
+  margin-top: 1.5rem;
+  font-size: var(--heading);
+}
+
+.empty p {
+  margin-top: 0.3rem;
+  color: var(--soft);
+}
+
+/* Something happens the moment a finger lands. */
+
+.picture,
+.picture img {
+  transition: scale 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tiles > li:has(a:active) .picture {
+  scale: 0.98;
+}
+
+.rows > li:has(a:active),
+:is(.brand, .links a, section > h2 a, .contents a):active {
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .tiles > li:hover .picture img {
+    scale: 1.03;
+  }
+
+  .rows > li:hover h3 a,
+  .tiles > li:hover :is(h2, h3) a,
+  :is(.links a, .contents a):hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  section > h2 a:hover svg {
+    translate: 0.2em;
+  }
+}
+
+/* An entry */
+
+article {
+  padding-top: clamp(1.75rem, 0.5rem + 5vw, 5rem);
+}
+
+article > header {
+  margin-top: 0.4rem;
+}
+
+article > header h1 {
+  font-size: var(--title);
+  line-height: 1.1;
+}
+
+article > .picture,
+.prose {
+  margin-top: 2rem;
+}
+
+/* An entry's contents, beside the text. Smaller screens don't have the room, so they go without. */
+
+.contents {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 44rem) 15rem;
+    column-gap: 3.5rem;
+    align-items: baseline; /* the contents start level with the line beside them */
+    justify-content: space-between;
+  }
+
+  article > * {
+    grid-column: 1;
+  }
+
+  article > .picture {
+    grid-column: 1 / -1;
+  }
+
+  .contents {
+    position: sticky;
+    top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 2 / span 3;
+    max-height: calc(100svh - 2.5rem);
+    font-size: var(--small);
+  }
+
+  /* A project's contents start below its picture. */
+  .picture ~ .contents {
+    grid-row: 4;
+  }
+
+  .contents ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  .contents > ol {
+    position: relative;
+    margin-top: 0.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    box-shadow: inset 1px 0 var(--line);
+  }
+
+  .contents > ol::-webkit-scrollbar {
+    display: none;
+  }
+
+  .contents a {
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    border-inline-start: 2px solid transparent;
+  }
+
+  .contents ol ol a {
+    padding-inline-start: 1.75rem;
+    font-weight: 400;
+    color: var(--soft);
+  }
+
+  .contents a[aria-current] {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Tablets on their side */
+  @media (pointer: coarse) {
+    .contents a {
+      padding-block: 0.7rem;
+    }
+  }
+}
+
+/* An entry's text, written in Markdown */
+
+.prose {
+  font-size: var(--text);
+  line-height: 1.7;
+}
+
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+/* Anything that isn't running text gets more room. */
+.prose > :where(figure, blockquote, aside, .table) {
+  margin-block: 2.25rem;
+}
+
+/* Titles, each with a plain line under it. The line has the same space above and below. */
+.prose > :is(h2, h3, h4),
+.footnotes h2 {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose > h2 {
+  margin-top: 3.5rem;
+  font-size: var(--chapter);
+  line-height: 1.2;
+}
+
+.prose > h3 {
+  margin-top: 2.5rem;
+  font-size: var(--lead);
+}
+
+.prose > :is(h2, h3, h4) + * {
+  margin-top: 1.2rem;
+}
+
+/* Words have some space above them already. */
+.prose > :is(h2, h3, h4) + :is(p, ul, ol) {
+  margin-top: 0.6rem;
+}
+
+.prose > :is(h2, h3, h4) + :is(h3, h4) {
+  margin-top: 0.8rem;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose a {
+  text-decoration-thickness: 2px;
+}
+
+.prose a:hover {
+  color: var(--accent);
+}
+
+/* Lists */
+
+.prose li {
+  position: relative;
+}
+
+.prose li + li,
+.prose li > * + *,
+.prose li > :is(ul, ol) {
+  margin-top: 0.5rem;
+}
+
+.prose ul {
+  padding-inline-start: 1.6em;
+  list-style-type: "–\2003";
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+/* Browsers disagree on where a list's numbers go, so these are placed by hand. */
+.prose ol {
+  padding-inline-start: 1.9em;
+  list-style: none;
+}
+
+.prose ol > li:not(.task-list-item)::before {
+  content: counter(list-item) ".";
+  position: absolute;
+  inset-inline-end: calc(100% + 0.7em);
+  margin-top: 0.04em; /* this font sits a little higher than the text's */
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.task-list-item {
+  list-style: none;
+}
+
+.task-list-item:has(> :checked, > p > :checked) {
+  color: var(--soft);
+}
+
+.task-list-item input {
+  position: absolute;
+  top: 0.32em;
+  inset-inline-end: calc(100% + 0.55em);
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0;
+  font: inherit;
+  appearance: none;
+  border: 1.5px solid var(--soft);
+  border-radius: 0.3rem;
+}
+
+.task-list-item input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.task-list-item input:checked::before {
+  content: "";
+  position: absolute;
+  inset: 0.08em 0.31em 0.24em;
+  border: solid var(--paper);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+/* Pictures */
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.prose figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--note);
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+/* Quotes */
+
+.prose blockquote {
+  position: relative;
+  padding-inline-start: 2.75rem;
+  font-size: var(--lead);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.prose blockquote::before {
+  content: "“";
+  position: absolute;
+  inset: -0.07em auto auto -0.05em;
+  font-size: 4.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.quote figcaption {
+  padding-inline-start: 2.75rem;
+}
+
+/* Small labels: above the contents, notes, table columns and footnotes */
+
+.contents > p,
+.prose .label,
+.table th,
+.footnotes h2 {
+  font-family: var(--font-mono);
+  font-size: var(--label);
+  font-weight: 400;
+  color: var(--soft);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Notes */
+
+.prose aside {
+  padding: 1.25rem 1.5rem 1.4rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--tint);
+  border-radius: var(--radius);
+}
+
+.prose aside > * + * {
+  margin-top: 0.5rem;
+}
+
+.prose .label {
+  color: var(--accent);
+}
+
+/* Code */
+
+.prose code {
+  font-family: var(--font-mono);
+}
+
+.prose :not(pre) > code {
+  padding: 0.15em 0.35em;
+  font-size: 0.875em;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+}
+
+.code {
+  display: grid;
+  grid-template: 2.75rem auto / minmax(0, 1fr) auto;
+  align-items: center;
+  overflow: clip;
+  color-scheme: dark; /* for the scrollbar */
+  background: var(--astro-code-background);
+  border: 1px solid var(--code-line);
+  border-radius: var(--radius);
+}
+
+.prose .code :is(figcaption, button) {
+  height: 100%;
+  margin: 0;
+  padding: 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--label);
+  line-height: 2.75rem;
+  color: var(--astro-code-token-comment);
+  letter-spacing: 0.04em;
+  background: none;
+  border: 0;
+}
+
+.prose .code button:hover {
+  color: var(--astro-code-foreground);
+}
+
+.code pre {
+  grid-column: 1 / -1;
+  padding: 1.125rem 1.25rem 1.25rem;
+  font-size: var(--small);
+  line-height: 1.7;
+  border-top: 1px solid var(--code-line);
+}
+
+/* Tables */
+
+.table {
+  overflow-x: auto;
+}
+
+/* Right under a title, the title's line is the top of the table. */
+.prose > :is(h2, h3, h4) + .table {
+  margin-top: 0;
+}
+
+.table table {
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1.5;
+  border-collapse: collapse;
+}
+
+.table :is(th, td) {
+  padding: 0.75rem 1.5rem 0.75rem 0;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.table th {
+  padding-block: 0.95rem; /* smaller letters, so more space for the same look */
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table td:first-child {
+  font-weight: 500;
+}
+
+/* A break between two parts */
+
+.prose hr {
+  width: 3.75rem;
+  height: 0.375rem;
+  margin: 3.5rem auto;
+  background: radial-gradient(circle closest-side, var(--accent) 95%, transparent) 0 0 / 33.34% 100%;
+  border: 0;
+}
+
+/* Footnotes */
+
+.prose sup {
+  line-height: 0;
+}
+
+.prose :is(sup a, [data-footnote-backref]) {
+  padding: 0.75em;
+  margin-inline: -0.65em; /* easier to tap, without a gap in the text */
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.footnotes {
+  font-size: var(--note);
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.prose > .footnotes {
+  margin-top: 3.5rem;
+}
+
+.footnotes h2 {
+  margin-bottom: 0.6rem;
+}
+
+/* Tablets and laptops */
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
+
+  .links {
+    column-gap: 2rem;
+  }
+
+  article > .picture,
+  .prose {
+    margin-top: 3rem;
+  }
+
+  article > .picture {
+    aspect-ratio: 16 / 9;
+  }
+
+  .prose blockquote {
+    font-size: var(--heading);
+  }
+
+  .rows > li {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+  }
+
+  .rows time {
+    grid-area: 1 / 2;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+
+  .tiles .picture,
+  .tiles.lead > :only-child .picture {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* The newest project sits beside the next two, and its picture grows to match their height. */
+  .tiles.lead > :first-child:not(:only-child) {
+    display: flex;
+    flex-direction: column;
+    grid-area: span 2 / span 2;
+  }
+
+  .tiles.lead > :first-child:not(:only-child) .picture {
+    flex: 1 0 auto;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* Pages cross-fade, a project's picture grows into place, and on an empty page a thread is drawn up to its cursor. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.28s;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  ::view-transition-old(*.cover),
+  ::view-transition-new(*.cover) {
+    height: 100%;
+    overflow: clip;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .empty .thread {
+    animation: draw 3.4s ease-in-out;
+  }
+
+  .empty .cursor {
+    animation:
+      wait 3.4s step-end,
+      blink 1.1s step-end 3.4s;
+  }
+
+  /* The dash is as long as the thread, and slides into view. */
+  @keyframes draw {
+    from {
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes wait {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}

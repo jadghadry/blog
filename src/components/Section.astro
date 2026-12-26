@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  /** Makes the title a link to the page with all of them. */
+  all?: "posts" | "projects";
+}
+
+const { title, all } = Astro.props;
+---
+
+<section>
+  <h2>
+    {
+      all ? (
+        <a href={`/${all}/`}>
+          {title}
+          <svg viewBox="0 0 16 14" aria-hidden="true">
+            <path d="M0 7h14.5M8.5 1l6 6-6 6" />
+          </svg>
+        </a>
+      ) : (
+        title
+      )
+    }
+  </h2>
+  <slot />
+</section>

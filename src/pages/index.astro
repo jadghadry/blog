@@ -1,0 +1,32 @@
+---
+import PostList from "../components/PostList.astro";
+import ProjectTiles from "../components/ProjectTiles.astro";
+import Section from "../components/Section.astro";
+import { getEntries } from "../entries";
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+
+const projects = await getEntries("projects");
+const posts = await getEntries("posts");
+---
+
+<Base>
+  <header class="intro hello">
+    <h1>{site.hello}</h1>
+    <p set:html={site.about} />
+  </header>
+  {
+    projects.length > 0 && (
+      <Section title="Projects" all="projects">
+        <ProjectTiles projects={projects.slice(0, 3)} lead />
+      </Section>
+    )
+  }
+  {
+    posts.length > 0 && (
+      <Section title="Posts" all="posts">
+        <PostList posts={posts.slice(0, 4)} />
+      </Section>
+    )
+  }
+</Base>

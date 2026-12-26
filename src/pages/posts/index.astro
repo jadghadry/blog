@@ -1,0 +1,24 @@
+---
+import Empty from "../../components/Empty.astro";
+import PostList from "../../components/PostList.astro";
+import Section from "../../components/Section.astro";
+import { getEntries } from "../../entries";
+import Base from "../../layouts/Base.astro";
+
+const byYear = Object.groupBy(await getEntries("posts"), (post) => post.data.date.getUTCFullYear());
+const years = Object.entries(byYear).reverse();
+---
+
+<Base title="Posts">
+  <header class="intro">
+    <h1>Posts</h1>
+  </header>
+  {years.length === 0 && <Empty title="Nothing here yet">My first post is still in my head.</Empty>}
+  {
+    years.map(([year, posts = []]) => (
+      <Section title={year}>
+        <PostList posts={posts} dateFormat={{ day: "numeric", month: "short" }} />
+      </Section>
+    ))
+  }
+</Base>

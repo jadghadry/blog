@@ -1,0 +1,21 @@
+---
+import Empty from "../../components/Empty.astro";
+import ProjectTiles from "../../components/ProjectTiles.astro";
+import { getEntries } from "../../entries";
+import Base from "../../layouts/Base.astro";
+
+const projects = await getEntries("projects");
+---
+
+<Base title="Projects">
+  <header class="intro">
+    <h1>Projects</h1>
+  </header>
+  {
+    projects.length > 0 ? (
+      <ProjectTiles projects={projects} lead heading="h2" />
+    ) : (
+      <Empty title="Nothing here yet">I’m still building the first one.</Empty>
+    )
+  }
+</Base>

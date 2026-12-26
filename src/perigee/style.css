@@ -1,0 +1,357 @@
+/* The game fills the window with one canvas.  What is here lies on top of it. */
+
+:root {
+  color-scheme: dark;
+  --light: #ecebe6;
+  --night: #0b0b0c;
+  --serif: var(--font-fell);
+  --caps: var(--font-fell-caps);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #050506; /* as dark as the edges of the picture */
+}
+
+body {
+  font: 400 20px/1.3 var(--serif);
+  color: var(--light);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+button {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--light);
+  outline-offset: -3px;
+  border-radius: 9px;
+}
+
+#press {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: 0;
+  touch-action: none;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Icons */
+
+svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  border-radius: 50%;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.icon:hover {
+  opacity: 1;
+}
+
+.icon:active svg {
+  transform: scale(0.88);
+}
+
+.icon:disabled {
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+#bSound[aria-pressed="false"] .on,
+#bSound[aria-pressed="true"] .off {
+  display: none;
+}
+
+/* Round the picture: shown in the observatory, and .riddle only with a riddle */
+
+.hud {
+  position: fixed;
+  z-index: 2;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+[data-scene="riddle"] .hud,
+[data-scene="observatory"] .hud:not(.riddle) {
+  visibility: visible;
+  opacity: 1;
+}
+
+#bar {
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+#bar button {
+  pointer-events: auto;
+}
+
+#bBack {
+  margin-right: auto;
+}
+
+#bar.side {
+  justify-content: center;
+  gap: 4px;
+}
+
+#bar.side #bBack {
+  margin-right: 0;
+}
+
+[data-scene="observatory"] #bar .riddle {
+  display: none;
+}
+
+#label,
+#say {
+  padding: 0 8px;
+  text-align: center;
+  pointer-events: none;
+}
+
+#label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  font-size: clamp(19px, 2.2vmin + 4px, 26px);
+  white-space: nowrap;
+}
+
+#label span {
+  font-family: var(--caps);
+  letter-spacing: 0.05em;
+}
+
+#label i {
+  opacity: 0.78;
+}
+
+#say {
+  display: grid;
+  align-content: center;
+  font-style: italic;
+  line-height: 1.16;
+  text-wrap: balance;
+  transition: opacity 0.3s;
+}
+
+#say.hush,
+#label.aside {
+  opacity: 0;
+}
+
+#signs {
+  position: static;
+  pointer-events: none;
+}
+
+#signs button,
+#moon {
+  position: fixed;
+  z-index: 3;
+  border-radius: 50%;
+}
+
+[data-scene="riddle"] #signs button {
+  pointer-events: auto;
+}
+
+/* The title and the ending */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.7s,
+    visibility 0.7s;
+}
+
+[data-scene="title"] #title,
+[data-scene="end"] #end {
+  visibility: visible;
+  opacity: 1;
+}
+
+#title.go {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+#end {
+  --light: #0b0b0c;
+  --night: #ecebe6;
+  color: var(--light);
+}
+
+.scene p,
+.scene button {
+  position: absolute;
+  right: 0;
+  left: 0;
+  margin: auto;
+  text-align: center;
+}
+
+/* Words on the picture keep a dark edge round every letter, so that they can be read on the sea. */
+#label,
+.scene p,
+.scene button {
+  text-shadow:
+    0 0 2px var(--night),
+    0 0 3px var(--night),
+    0 0 4px var(--night),
+    0 0 6px var(--night),
+    0 0 9px var(--night),
+    0 0 14px var(--night);
+}
+
+.scene p {
+  top: var(--sub);
+  padding: 0 16px;
+  font-size: clamp(19px, 2.2vmin + 6px, 28px);
+  font-style: italic;
+  text-wrap: balance;
+}
+
+#end p {
+  top: var(--end);
+}
+
+.scene .go {
+  bottom: 5.5vh;
+  width: max-content;
+  max-width: 94vw;
+  padding: 9px 24px 11px;
+  font-family: var(--caps);
+  font-size: 19px;
+  letter-spacing: 0.07em;
+  pointer-events: auto;
+  background: var(--night);
+  border-radius: 99px;
+  will-change: transform; /* it rocks, see ui.js */
+}
+
+.scene .go:hover {
+  color: var(--night);
+  text-shadow: none;
+  background: var(--light);
+}
+
+.scene #bWipe {
+  top: 4px;
+  right: 8px;
+  left: auto;
+  height: 44px;
+  padding: 0 14px;
+  font-family: var(--caps);
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  pointer-events: auto;
+  opacity: 0.75;
+}
+
+.scene #bWipe:hover {
+  opacity: 1;
+}
+
+.scene #bWipe[hidden] {
+  display: none;
+}
+
+#home {
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  pointer-events: auto;
+}
+
+#sorry {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  gap: 12px;
+  place-content: center;
+  padding: 30px;
+  text-align: center;
+  text-wrap: balance;
+  background: var(--night);
+}
+
+#sorry[hidden] {
+  display: none;
+}
+
+#sorry a {
+  padding: 12px;
+  font-family: var(--caps);
+  color: inherit;
+}
+
+/* The blog fades into the night, and back. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01s !important;
+  }
+}
