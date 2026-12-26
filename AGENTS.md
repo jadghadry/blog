@@ -28,7 +28,7 @@ Consult these guides before working on related tasks:
 - Minimal means few parts, each one designed: consistent, clear, lean and clean. It does not mean bare.
 - Black, white and grey with one accent. The projects' pictures bring the rest of the colour.
 - No logo and no icon. The header says `jadghadry`. The footer says `© jadghadry`, has one link, RSS, and is only a little taller than the header.
-- Titles, links and buttons are in the mono font, DM Mono, and titles in its medium weight. All other text is in Funnel Display.
+- Everything is in one font, DM Mono. Titles are in its medium weight.
 - A title gets one thin grey line under it, with the same space above and below, and nothing else: no separators between sections, no accent.
 - A section spans the full width: the title, the line, then the list. No second column. If there is a page with all of them, the title is the link to it and has an orange arrow beside it. No "View all".
 - An empty list shows `src/components/Empty.astro`: a simple drawing, a title and a few words in the middle of the screen.

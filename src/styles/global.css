@@ -18,18 +18,18 @@
   --tint: #fdf1ec; /* behind a note */
   --bar: color-mix(in srgb, currentColor 45%, transparent); /* the scrollbar: lighter than the text next to it */
 
-  /* Type: one size for each job. Titles, links and buttons use the mono font. */
+  /* Type: one font, and one size for each job */
   --display: clamp(2.125rem, 1.25rem + 4.6vw, 4.5rem); /* the hello on the front page */
   --page-title: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem); /* Projects, Posts */
   --title: clamp(1.875rem, 1.45rem + 2vw, 3rem); /* an entry's title */
   --chapter: clamp(1.4375rem, 1.25rem + 0.8vw, 1.8125rem); /* the headings inside it */
-  --lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); /* the line under a title */
-  --text: clamp(1rem, 0.86rem + 0.5vw, 1.1875rem); /* an entry's text */
+  --lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); /* the line under a title */
+  --text: clamp(0.9375rem, 0.875rem + 0.25vw, 1.0625rem); /* an entry's text */
   --heading: 1.5rem; /* section titles */
   --project: 1.375rem; /* a project's title in a list */
   --item: 1.125rem; /* a post's title in a list */
-  --note: 0.9375rem; /* dates, captions and footnotes */
-  --small: 0.875rem; /* code, the contents and the links at the top */
+  --note: 0.9375rem; /* descriptions in a list, notes and tables */
+  --small: 0.875rem; /* dates, captions, footnotes, code, the contents and the links at the top */
   --label: 0.75rem; /* the small words above contents, notes, tables and code */
 
   /* Space */
@@ -70,9 +70,12 @@
 }
 
 html {
-  font-family: var(--font-text);
+  font-family: var(--font-mono);
+  font-synthesis-weight: none; /* it has no bold, and a made-up one looks smudged */
   font-size: 106.25%; /* 17px, or more if the reader has asked for more */
   line-height: 1.6;
+  letter-spacing: -0.03em; /* its letters and spaces are wide */
+  word-spacing: -0.12em;
   color: var(--ink);
   background: var(--paper);
   scroll-padding-top: 2.5rem; /* a heading you jump to stops level with the contents */
@@ -85,7 +88,7 @@ html {
 @supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
   html {
     font: -apple-system-body;
-    font-family: var(--font-text);
+    font-family: var(--font-mono);
     line-height: 1.6;
   }
 }
@@ -169,10 +172,9 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-mono);
   font-weight: 500;
   line-height: 1.25;
-  letter-spacing: -0.05em; /* its letters and spaces are wide, which shows at these sizes */
+  letter-spacing: -0.05em; /* wide letters show more at these sizes */
   word-spacing: -0.15em;
   text-wrap: balance;
 }
@@ -182,14 +184,6 @@ li {
   text-wrap: pretty;
 }
 
-a,
-button {
-  font-family: var(--font-mono);
-  font-synthesis-weight: none; /* it has no bold, and a made-up one looks smudged */
-  letter-spacing: -0.04em;
-  word-spacing: -0.15em;
-}
-
 a {
   color: inherit;
   text-decoration-color: var(--accent);
@@ -197,18 +191,8 @@ a {
   text-underline-offset: 0.3em; /* clear of the g and the j */
 }
 
-:is(h1, h2, h3, h4) a {
-  letter-spacing: inherit;
-}
-
-/* Two fonts on one line would push it apart. */
-:is(.intro, .prose) :is(p, li, td, figcaption) a {
-  line-height: 1;
-}
-
 time {
-  font-size: var(--note);
-  font-variant-numeric: tabular-nums;
+  font-size: var(--small);
   color: var(--soft);
 }
 
@@ -276,7 +260,7 @@ body > header .links {
 }
 
 .intro p {
-  max-width: 46rem;
+  max-width: 54rem;
 }
 
 .intro p,
@@ -368,6 +352,7 @@ section > h2 a::after {
 }
 
 :is(.rows, .tiles) p {
+  font-size: var(--note);
   line-height: 1.45;
   color: var(--soft);
 }
@@ -665,7 +650,7 @@ article > .picture,
 }
 
 .prose strong {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .prose a {
@@ -690,7 +675,7 @@ article > .picture,
 
 .prose ul {
   padding-inline-start: 1.6em;
-  list-style-type: "–\2003";
+  list-style-type: "–\a0\a0";
 }
 
 .prose li::marker {
@@ -707,8 +692,6 @@ article > .picture,
   content: counter(list-item) ".";
   position: absolute;
   inset-inline-end: calc(100% + 0.7em);
-  margin-top: 0.04em; /* this font sits a little higher than the text's */
-  font-family: var(--font-mono);
   color: var(--accent);
 }
 
@@ -758,7 +741,7 @@ article > .picture,
 
 .prose figcaption {
   margin-top: 0.75rem;
-  font-size: var(--note);
+  font-size: var(--small);
   line-height: 1.45;
   color: var(--soft);
 }
@@ -771,7 +754,6 @@ article > .picture,
   font-size: var(--lead);
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: -0.015em;
 }
 
 .prose blockquote::before {
@@ -779,7 +761,6 @@ article > .picture,
   position: absolute;
   inset: -0.07em auto auto -0.05em;
   font-size: 4.5rem;
-  font-weight: 600;
   line-height: 1;
   color: var(--accent);
 }
@@ -794,7 +775,6 @@ article > .picture,
 .prose .label,
 .table th,
 .footnotes h2 {
-  font-family: var(--font-mono);
   font-size: var(--label);
   font-weight: 400;
   color: var(--soft);
@@ -806,7 +786,7 @@ article > .picture,
 
 .prose aside {
   padding: 1.25rem 1.5rem 1.4rem;
-  font-size: 1rem;
+  font-size: var(--note);
   line-height: 1.6;
   background: var(--tint);
   border-radius: var(--radius);
@@ -824,6 +804,8 @@ article > .picture,
 
 .prose code {
   font-family: var(--font-mono);
+  letter-spacing: 0;
+  word-spacing: 0;
 }
 
 .prose :not(pre) > code {
@@ -849,7 +831,7 @@ article > .picture,
   height: 100%;
   margin: 0;
   padding: 0 1.25rem;
-  font-family: var(--font-mono);
+  font-family: inherit;
   font-size: var(--label);
   line-height: 2.75rem;
   color: var(--astro-code-token-comment);
@@ -883,7 +865,7 @@ article > .picture,
 
 .table table {
   width: 100%;
-  font-size: 1rem;
+  font-size: var(--note);
   line-height: 1.5;
   border-collapse: collapse;
 }
@@ -931,7 +913,7 @@ article > .picture,
 }
 
 .footnotes {
-  font-size: var(--note);
+  font-size: var(--small);
   line-height: 1.6;
   color: var(--soft);
 }
@@ -962,10 +944,6 @@ article > .picture,
 
   article > .picture {
     aspect-ratio: 16 / 9;
-  }
-
-  .prose blockquote {
-    font-size: var(--heading);
   }
 
   .rows > li {

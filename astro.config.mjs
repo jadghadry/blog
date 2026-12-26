@@ -12,19 +12,10 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Funnel Display",
-      cssVariable: "--font-text",
-      weights: ["400 600"],
-      styles: ["normal"],
-      subsets: ["latin"],
-      fallbacks: ["system-ui", "sans-serif"],
-    },
-    {
-      provider: fontProviders.google(),
       name: "DM Mono",
       cssVariable: "--font-mono",
       weights: ["400", "500"],
-      styles: ["normal"],
+      styles: ["normal", "italic"],
       subsets: ["latin"],
       fallbacks: ["ui-monospace", "monospace"],
     },

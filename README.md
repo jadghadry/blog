@@ -86,4 +86,4 @@ Vercel does it, without cookies. The numbers are in the project's Analytics tab 
 
 Colours, type sizes and spacing are set once, at the top of `src/styles/global.css`. To try another accent, change `--accent` there for light and dark.
 
-The blog's fonts are set in `astro.config.mjs`: Funnel Display for text, DM Mono for titles, links, buttons and code.
+The blog's font, DM Mono, is set in `astro.config.mjs`.
