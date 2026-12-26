@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { coverSizes, coverTransition, entryUrl } from "../entries";
+import { targetFor } from "../site";
 
 interface Props {
   projects: CollectionEntry<"projects">[];
@@ -19,6 +20,7 @@ const leadSizes = projects.length > 1 ? coverSizes.lead : coverSizes.full;
     projects.map((project, index) => {
       const { title, description, cover } = project.data;
       const large = lead && index === 0;
+      const url = entryUrl(project);
 
       return (
         <li>
@@ -26,7 +28,9 @@ const leadSizes = projects.length > 1 ? coverSizes.lead : coverSizes.full;
             {cover && <Image src={cover} alt="" priority={large} sizes={large ? leadSizes : coverSizes.small} />}
           </div>
           <Heading>
-            <a href={entryUrl(project)} target="_blank">{title}</a>
+            <a href={url} target={targetFor(url)}>
+              {title}
+            </a>
           </Heading>
           <p>{description}</p>
         </li>

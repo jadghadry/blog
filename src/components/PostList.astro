@@ -15,7 +15,7 @@ const { posts } = Astro.props;
     posts.map((post) => (
       <li>
         <h3>
-          <a href={entryUrl(post)} target="_blank">{post.data.title}</a>
+          <a href={entryUrl(post)}>{post.data.title}</a>
         </h3>
         <p>{post.data.description}</p>
         <EntryDate date={post.data.date} />

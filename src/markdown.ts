@@ -1,5 +1,6 @@
 import type { SatteriProcessorOptions } from "@astrojs/markdown-satteri";
 import type { ShikiConfig } from "astro";
+import { targetFor } from "./site.ts";
 
 type HtmlPlugin = NonNullable<SatteriProcessorOptions["hastPlugins"]>[number];
 type CodePlugin = NonNullable<ShikiConfig["transformers"]>[number];
@@ -62,10 +63,11 @@ export const extras: HtmlPlugin = {
       },
     },
     {
-      // A link to another page opens in a new tab. A footnote's link stays in this one.
+      // A link to another site opens in a new tab.
       filter: ["a"],
       visit(link, page) {
-        if (/^(https?:)?\//.test(String(link.properties.href))) page.setProperty(link, "target", "_blank");
+        const target = targetFor(String(link.properties.href));
+        if (target) page.setProperty(link, "target", target);
       },
     },
   ],

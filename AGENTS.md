@@ -33,7 +33,7 @@ Consult these guides before working on related tasks:
 - Dates always have the year.
 - A section spans the full width: the title, the line, then the list. No second column. If there is a page with all of them, the title is the link to it and has an orange arrow beside it. No "View all".
 - An empty list shows `src/components/Empty.astro`: a simple drawing, a title and a few words in the middle of the screen.
-- Projects, posts and links to other sites open in a new tab. The header, the footer and section titles stay in the same one.
+- Links to other sites open in a new tab, and so does Perigee. All other links stay in the same one. `targetFor` in `src/site.ts` decides.
 - Words on the site sound like Jad talking to a friend. No slogans, and no lines that explain the page, such as "Things I've built, newest first."
 - The scrollbar is slim and square, with no background, and nothing on the page moves when it appears.
 - Colours and type sizes are set once, at the top of `src/styles/global.css`. Reuse them.
