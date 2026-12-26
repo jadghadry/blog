@@ -27,7 +27,7 @@ Consult these guides before working on related tasks:
 - Phones don't show the contents.
 - Minimal means few parts, each one designed: consistent, clear, lean and clean. It does not mean bare.
 - Black, white and grey with one accent. The projects' pictures bring the rest of the colour.
-- No logo and no icon. The header says `jadghadry`. The footer says `© jadghadry`, has one link, RSS, and is only a little taller than the header.
+- No logo and no icon. The header says `jadghadry`. The footer says `© jadghadry` and has one link, RSS. It is a little taller than the header, and taller still on tablets and laptops.
 - Everything is in one font, DM Mono. Titles are in its medium weight.
 - A title gets one thin grey line under it, with the same space above and below, and nothing else: no separators between sections, no accent.
 - On an entry's page, the date, the title and the description are equally far apart.
