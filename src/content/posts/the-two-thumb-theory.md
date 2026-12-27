@@ -17,5 +17,3 @@ Picture their hands while they did it: four fingers on one side of each stone, a
 Our thumbs can reach across and press against our other fingers, and it's where our grip comes from. Take that away and there's no spark, and without the spark there's none of the rest. So in a way, we owe everything we've ever achieved to two fingers.
 
 But where would we be today without them? Still waiting for the next storm, probably. Would we even know what we were missing? No thumbs would've meant no fire, and no fire might've meant a brain too small to ever dream up a thumb. And did we just get lucky with them, or was it all part of a bigger plan that nobody has let us in on yet?
-
-We might never get the answers to these questions. But thanks to two thumbs, we can sure as heck think about them.
