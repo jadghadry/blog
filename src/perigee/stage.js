@@ -144,11 +144,11 @@ export class Level {
     if (p.d.raise !== false) p.z = ++this.top;
   }
   /** a value that likes to rest on its stops */
-  rest(p, v) {
+  rest(p, v, grip = p.d.grip) {
     let hit = null;
     for (const s of p.d.stops || []) {
       const e = p.mv === "turn" ? angDiff(s, v) : s - v;
-      if (Math.abs(e) < p.d.grip) {
+      if (Math.abs(e) < grip) {
         hit = s;
         v += e;
       }

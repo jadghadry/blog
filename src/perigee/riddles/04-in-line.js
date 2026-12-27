@@ -2,6 +2,12 @@ import { angDiff, clamp, lerp, range } from "../math.js";
 import { disc, half, oval, polar } from "../shapes.js";
 import { NIGHT, dial, riddle } from "../stage.js";
 
+const K = 5, // how often they stand in line
+  END = K + 0.45,
+  UP = -27, // the wheel stands a little above the middle, as below it a line shows how much time has passed
+  LINE = 361,
+  LONG = 300;
+
 riddle(
   "in line",
   [
@@ -9,11 +15,10 @@ riddle(
     "Drag to the side to let the years go by. Only when all four stand on the same side of the sun does their shadow count. Go forward in time.",
   ],
   (R) => {
-    const K = 5,
-      slots = R.shuffle(R.nine),
+    const slots = R.shuffle(R.nine),
       code = R.some(R.nine, K),
       laps = [5, 3, 2, 1], // how often each planet goes round from one meeting to the next
-      rad = [80, 136, 198, 262],
+      rad = [74, 126, 183, 242],
       size = [12, 17, 20, 25],
       /** the direction of every meeting, and of a start and an end where nobody meets */
       dir = [R.at(0, 360)];
@@ -73,35 +78,64 @@ riddle(
       pol: 1,
       stars: 0.5,
       code,
-      bg(P, L) {
-        const u = L.ps[0].U,
-          a = laps.map((_, i) => where(i, u));
-        rad.forEach((r) => P.ring(0, 0, r, 1.5, 0.6));
-        for (const [r, w] of [
-          [304, 2],
-          [379, 2],
-          [385, 1.2],
-        ])
-          P.ring(0, 0, r, w);
-        for (let i = 0; i < 90; i++) P.line(1.4, [polar(304, i * 4), polar(i % 10 ? 298 : 290, i * 4)]);
-        for (let i = 0; i < 9; i++) P.line(1.6, [polar(308, i * 40 + 20), polar(375, i * 40 + 20)], 0.7);
-        slots.forEach((c, i) => P.sign(c, ...polar(341, i * 40), 47));
-        a.forEach((g, i) => {
-          P.line(size[i] * 1.5, [polar(rad[i], g), polar(304, g)], 0.15);
-          P.line(2, [polar(30, g), polar(304, g)], 0.85);
+      ground(P) {
+        P.at(0, UP, () => {
+          rad.forEach((r) => P.ring(0, 0, r, 1.5, 0.6));
+          for (const [r, w] of [
+            [281, 2],
+            [351, 2],
+            [357, 1.2],
+          ])
+            P.ring(0, 0, r, w);
+          for (let i = 0; i < 90; i++) P.line(1.4, [polar(281, i * 4), polar(i % 10 ? 275 : 267, i * 4)]);
+          for (let i = 0; i < 9; i++) P.line(1.6, [polar(285, i * 40 + 20), polar(347, i * 40 + 20)], 0.7);
+          slots.forEach((c, i) => P.sign(c, ...polar(316, i * 40), 47));
+          P.ink(disc(0, 0, 30));
+          for (let i = 0; i < 16; i++) P.line(3, [polar(35, i * 22.5), polar(i % 2 ? 40 : 46, i * 22.5)]);
         });
-        P.paper(disc(0, 0, 46));
-        P.ink(disc(0, 0, 30));
-        for (let i = 0; i < 16; i++) P.line(3, [polar(35, i * 22.5), polar(i % 2 ? 40 : 46, i * 22.5)]);
-        a.forEach((g, i) => planet(P, i, g, u));
+      },
+      bg(P, L) {
+        const { U: u, wig } = L.ps[0],
+          a = laps.map((_, i) => where(i, u)),
+          x = lerp(-LONG, LONG, u / END) + wig * 8,
+          px = 1 / L.view.scale; // on a small screen the line would get too thin
+        P.at(0, UP, () => {
+          a.forEach((g, i) => {
+            P.line(size[i] * 1.5, [polar(rad[i], g), polar(281, g)], 0.15);
+            P.line(2, [polar(50, g), polar(281, g)], 0.85);
+          });
+          a.forEach((g, i) => planet(P, i, g, u));
+        });
+        for (const [w, to, how] of [
+          [Math.max(1.8, px), LONG, 0.8],
+          [Math.max(5, 2.6 * px), x, "ink"],
+        ])
+          P.line(
+            w,
+            [
+              [-LONG, LINE],
+              [to, LINE],
+            ],
+            how,
+          );
+        P.dot(x, LINE, Math.max(15, 7.6 * px), "paper");
+        P.ring(x, LINE, Math.max(9.5, 4.8 * px), Math.max(3.4, 1.7 * px));
       },
       p: [
         dial({
-          k: 400,
-          lim: [0, K + 0.45],
+          lim: [0, END],
           stops: range(2, 2 * K + 1).map((i) => i / 2),
           grip: 0.022,
           from: [0, 0, 0, 0.28],
+          /** the ring on the line stays under the finger. Anywhere else the years go by more slowly */
+          drag(p, L, dx, dy, h) {
+            const on = h.y0 > 320,
+              u = on ? ((h.x0 + dx + LONG) / (2 * LONG)) * END : h.pu + dx / 400;
+            p.u = L.rest(p, clamp(u, 0, END), on ? 0.07 : p.d.grip);
+          },
+          drop(p, L, h) {
+            if (!h.far) this.drag(p, L, 0, 0, h); // a tap on the line
+          },
         }),
       ],
       looks: code.map((_, i) => (L) => (L.ps[0].u = i + 1)),
