@@ -56,17 +56,17 @@ A sentence with a footnote.[^1]
 
 The game is `src/perigee/`: plain JavaScript, no packages. Its page is `src/pages/projects/perigee.astro`, and its two fonts are in `astro.config.mjs`. None of it loads on the blog's other pages.
 
-| File                                      | What's in it                                                     |
-| ----------------------------------------- | ---------------------------------------------------------------- |
-| `riddles/`                                | The ten riddles, one file each                                   |
-| `observatory.js`, `title.js`, `finale.js` | The other three scenes                                           |
-| `game.js`                                 | What happens when, from the first tap to the ending              |
-| `clock.js`                                | When to draw: often while things move, never when nobody's there |
-| `ui.js`, `hands.js`                       | Words and buttons, then mouse, touch and keyboard                |
-| `signs.js`                                | The two dozen signs that answers are made of                     |
-| `stage.js`, `pen.js`, `press.js`          | The things in a picture, how they're drawn, and the printed look |
-| `sound.js`                                | Every sound                                                      |
-| `layout.js`                               | Where things go on each size of screen                           |
+| File                                                | What's in it                                                     |
+| --------------------------------------------------- | ---------------------------------------------------------------- |
+| `riddles/`                                          | The ten riddles, one file each                                   |
+| `title.js`, `how.js`, `observatory.js`, `finale.js` | The other four scenes                                            |
+| `game.js`                                           | What happens when, from the first tap to the ending              |
+| `clock.js`                                          | When to draw: often while things move, never when nobody's there |
+| `ui.js`, `hands.js`                                 | Words and buttons, then mouse, touch and keyboard                |
+| `signs.js`                                          | The two dozen signs that answers are made of                     |
+| `stage.js`, `pen.js`, `press.js`                    | The things in a picture, how they're drawn, and the printed look |
+| `sound.js`                                          | Every sound                                                      |
+| `layout.js`                                         | Where things go on each size of screen                           |
 
 ## Run it
 

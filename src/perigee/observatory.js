@@ -73,7 +73,7 @@ const rock = poly([...shore(0), [-466, 288], [-440, 236], [440, 236], [464, 284]
     });
   })();
 
-const building = (P) => {
+export const building = (P) => {
   P.lift(0.3, rock);
   P.paper(rock);
   P.fade(rock, -470, 0, 0.03, 470, 0, 0.17);
@@ -525,6 +525,10 @@ const THINGS = [
     },
   ],
 ];
+
+/** all ten of them, for a small picture */
+export const things = (P, t) =>
+  THINGS.forEach(([, x, y, , art], i) => P.at(x, y, i === 5 ? -4 : 0, () => art(P, t)));
 
 /** the mark on things that are done: a little moon */
 const done = (P, x, y) => {

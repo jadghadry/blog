@@ -15,7 +15,7 @@ const view = (w, h, dpr, scale, cx, cy, o) => ({
 /** a scene that fills the window has its edges far outside */
 const whole = (w, h) => ({ full: true, sheet: [-80, -80, w + 160, h + 160] });
 
-/** the title and the ending */
+/** the title, how to play and the ending */
 const poster = (w, h, dpr) => {
   const low = h < 520,
     top = low ? 4 : 24,

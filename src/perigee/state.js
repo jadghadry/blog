@@ -3,7 +3,7 @@ export const $ = (id) => document.getElementById(id);
 export const cv = $("press");
 
 export const now = {
-  scene: "", // title, observatory, riddle or end
+  scene: "", // title, how, observatory, riddle or end
   i: -1, // the open riddle, 0 to 9
   L: null, // what is on the stage
   phase: "live", // or "solve", while an answer dissolves

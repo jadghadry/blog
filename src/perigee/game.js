@@ -2,6 +2,7 @@ import { FAST, SLOW, recovered, wake } from "./clock.js";
 import { deal } from "./dice.js";
 import { FINALE } from "./finale.js";
 import { Keys } from "./hands.js";
+import { HOW } from "./how.js";
 import { plan } from "./layout.js";
 import { REDUCED, TAU, clamp, easeInOut, hyp, lerp, smooth, watch } from "./math.js";
 import { OBSERVATORY, phase } from "./observatory.js";
@@ -171,6 +172,12 @@ export const title = () => {
   $("title").classList.remove("go");
   UI.title();
 };
+/** how to play: written on the moon that has just been pulled near */
+const explain = () => {
+  now.i = -1;
+  show("how", new Level(HOW()), true);
+  $("how").classList.remove("go");
+};
 const ending = () => {
   Save.end = true;
   Save.write();
@@ -286,7 +293,13 @@ const flow = (dt) => {
       $("title").classList.add("go");
       Sound.swell();
     }
-    if (u > 1.06) enter(true);
+    if (u > 1.06) Save.told && !L.data.ask ? enter(true) : explain();
+    return;
+  }
+  if (now.scene === "how" && L.data.go) {
+    // the moon is white already, so only the ink has to go
+    fx.flood = Math.min(1, fx.flood + dt * 2.6);
+    if (fx.flood === 1) enter(true);
     return;
   }
   if (fx.flood > 0) fx.flood = Math.max(0, fx.flood - dt * 1.1);

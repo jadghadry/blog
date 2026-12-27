@@ -90,6 +90,13 @@ export const UI = (() => {
         const st = document.documentElement.style;
         st.setProperty("--sub", `${Math.round(V.cy + 114 * V.scale)}px`);
         st.setProperty("--end", `${Math.round(V.cy + 268 * V.scale)}px`);
+        // the words on the moon lie where they find room, and the pictures go where they leave some:
+        // each has a view of its own, 200 units wide
+        if (now.scene === "how")
+          now.L.data.at = [...document.querySelectorAll("#how i")].map((el) => {
+            const b = el.getBoundingClientRect();
+            return { k: (b.width / 200) * V.dpr, cx: b.x + b.width / 2, cy: b.y + b.height / 2, dpr: V.dpr };
+          });
       }
     },
     signs() {
@@ -129,11 +136,13 @@ export const UI = (() => {
     },
     /** the button on the title and on the last page rocks like a boat, u is 0 to 1 */
     rock(u) {
-      $(now.scene === "title" ? "bBegin" : "bAgain").style.transform = `translateY(${5 * u}px) rotate(${-0.5 * u}deg)`;
+      const id = { title: "bBegin", end: "bAgain" }[now.scene];
+      if (id) $(id).style.transform = `translateY(${5 * u}px) rotate(${-0.5 * u}deg)`;
     },
     title() {
       $("bBegin").textContent = ["pull the moon near", score()].filter(Boolean).join(" · ");
       $("bWipe").hidden = !Save.solved.size;
+      $("bHow").hidden = !Save.told; // the first time it comes by itself
     },
     end() {
       Sound.key(5);
@@ -212,6 +221,18 @@ export const UI = (() => {
   });
   click("bBegin", () => {
     if (now.scene === "title") now.L.data.go = true;
+  });
+  click("bHow", () => {
+    if (now.scene === "title") now.L.data.go = now.L.data.ask = true;
+  });
+  click("bReady", () => {
+    if (now.scene !== "how" || now.L.data.go) return;
+    now.L.data.go = Save.told = true;
+    $("how").classList.add("go");
+    Save.write();
+    Sound.swell();
+    wake();
+    cv.focus({ preventScroll: true });
   });
   click("bAgain", () => leave(enter));
   click("bWipe", (b) => {

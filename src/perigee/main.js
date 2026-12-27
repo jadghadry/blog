@@ -42,5 +42,6 @@ const begin = () => {
   };
   addEventListener("resize", later);
   new ResizeObserver(later).observe(cv); // Safari announces a turned phone before the new size is known
+  document.fonts.addEventListener("loadingdone", later); // the pictures of "how to play" lie beside its words
 };
 begin();

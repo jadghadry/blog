@@ -14,8 +14,8 @@ const spot = (e) => {
 };
 export const live = () => !now.leave && now.phase === "live" && fx.reveal > 0.35;
 const onSheet = (x, y) => V.full || (Math.abs(x) < SW / 2 && Math.abs(y) < SH / 2),
-  /** the title and the ending have no things to pick up */
-  poster = () => now.scene === "title" || now.scene === "end";
+  /** the title, how to play and the ending have no things to pick up */
+  poster = () => now.scene === "title" || now.scene === "how" || now.scene === "end";
 const grab = (p, x, y) => {
   const L = now.L;
   quiet();
@@ -276,6 +276,13 @@ addEventListener("keydown", (e) => {
     if (on && (k === "Enter" || k === " " || k === "ArrowDown")) {
       e.preventDefault();
       $("bBegin").click();
+    }
+    return;
+  }
+  if (now.scene === "how") {
+    if (k === "Escape" || (on && (k === "Enter" || k === " "))) {
+      e.preventDefault();
+      $("bReady").click();
     }
     return;
   }

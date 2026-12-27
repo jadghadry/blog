@@ -70,7 +70,27 @@ const { description } = (await getEntry("projects", "perigee"))!.data;
       </a>
       <p>ten riddles in an observatory by the sea</p>
       <button id="bBegin" class="go"></button>
-      <button id="bWipe" hidden>start over</button>
+      <div class="corner">
+        <button id="bHow" hidden>how to play</button>
+        <button id="bWipe" hidden>start over</button>
+      </div>
+    </section>
+    <section id="how" class="scene">
+      <h2>how to play</h2>
+      <ol>
+        <li><i></i><span>Pick anything in the observatory. Each thing hides a riddle.</span></li>
+        <li><i></i><span>Play with the picture until you know which signs it hides, and in what order.</span></li>
+        <li><i></i><span>Press them round the moon in that order. Then press the moon.</span></li>
+      </ol>
+      <div>
+        <p>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5c2.5 3 3.6 4.7 3.6 6.4a3.6 3.6 0 0 1-7.2 0c0-1.7 1.1-3.4 3.6-6.4zM8.5 14.5h7v7h-7z"></path>
+          </svg>
+          Stuck? The candle gives you a hint.
+        </p>
+        <button id="bReady" class="go">into the observatory</button>
+      </div>
     </section>
     <section id="end" class="scene">
       <p>The moon comes this near about once a month. Look up.</p>

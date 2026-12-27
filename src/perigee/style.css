@@ -221,16 +221,19 @@ svg {
 }
 
 [data-scene="title"] #title,
+[data-scene="how"] #how,
 [data-scene="end"] #end {
   visibility: visible;
   opacity: 1;
 }
 
-#title.go {
+#title.go,
+#how.go {
   opacity: 0;
   transition: opacity 0.35s;
 }
 
+#how,
 #end {
   --light: #0b0b0c;
   --night: #ecebe6;
@@ -291,25 +294,146 @@ svg {
   background: var(--light);
 }
 
-.scene #bWipe {
+.corner {
+  position: absolute;
   top: 4px;
   right: 8px;
-  left: auto;
+  display: flex;
+}
+
+.scene .corner button {
+  position: static;
   height: 44px;
-  padding: 0 14px;
+  padding: 0 clamp(8px, 2.6vw, 14px);
   font-family: var(--caps);
   font-size: 16px;
   letter-spacing: 0.05em;
+  white-space: nowrap;
   pointer-events: auto;
   opacity: 0.75;
 }
 
-.scene #bWipe:hover {
+.scene .corner button:hover {
   opacity: 1;
 }
 
-.scene #bWipe[hidden] {
+.scene .corner button[hidden] {
   display: none;
+}
+
+/* How to play: the <i> are the places of the three pictures, which how.js draws */
+
+#how {
+  display: grid;
+  gap: clamp(10px, 2.8vh, 28px);
+  place-content: center;
+  justify-items: center;
+  padding: 12px 22px;
+  text-shadow:
+    0 0 3px var(--night),
+    0 0 6px var(--night),
+    0 0 12px var(--night);
+}
+
+#how h2 {
+  font: 400 clamp(19px, 2.2vmin + 4px, 26px) var(--caps);
+  letter-spacing: 0.07em;
+}
+
+#how ol {
+  display: grid;
+  gap: clamp(8px, 2.6vh, 28px);
+  max-width: 380px;
+  padding: 0;
+  font-size: clamp(18px, 1.4vh + 8px, 21px);
+  font-style: italic;
+  line-height: 1.18;
+  text-wrap: balance;
+  list-style: none;
+}
+
+#how li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+#how i {
+  width: clamp(96px, min(37vw, 17.5vh), 150px);
+  aspect-ratio: 1;
+}
+
+#how div {
+  display: grid;
+  gap: inherit;
+  justify-items: center;
+}
+
+#how p,
+#how .go {
+  position: static;
+}
+
+#how p {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0;
+  font-size: clamp(18px, 1.4vh + 8px, 21px);
+}
+
+#how .go {
+  color: var(--night);
+  text-shadow: none;
+  background: var(--light);
+}
+
+#how .go:focus-visible {
+  outline-color: var(--night);
+  border-radius: 99px;
+}
+
+@media (min-width: 700px), (orientation: landscape) {
+  #how {
+    gap: clamp(10px, 3.8vh, 44px);
+  }
+
+  #how ol {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 5vw, 72px);
+    max-width: 1080px;
+    font-size: clamp(18px, 1.6vmin + 6px, 23px);
+  }
+
+  #how li {
+    grid-template-columns: none;
+    gap: clamp(8px, 2.6vh, 24px);
+    align-content: start;
+    justify-items: center;
+    text-align: center;
+  }
+
+  #how i {
+    width: clamp(110px, min(25vw, 30vh), 300px);
+  }
+}
+
+/* a phone on its side */
+@media (orientation: landscape) and (max-height: 360px) {
+  #how {
+    gap: 10px;
+  }
+
+  #how i {
+    width: 96px;
+  }
+
+  #how div {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
 }
 
 #home {

@@ -15,10 +15,11 @@ export const Save = (() => {
       deals: d.deals || {},
       end: !!d.end,
       mute: !!d.mute,
+      told: !!d.told || solved.size > 0, // how to play
       write() {
-        const { seed, deals, end, mute } = me;
+        const { seed, deals, end, mute, told } = me;
         try {
-          localStorage.setItem(key, JSON.stringify({ solved: [...solved], seed, deals, end, mute }));
+          localStorage.setItem(key, JSON.stringify({ solved: [...solved], seed, deals, end, mute, told }));
         } catch {}
       },
       /** a solved riddle is dealt afresh the next time it is opened */
