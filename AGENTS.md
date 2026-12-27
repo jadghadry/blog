@@ -53,6 +53,7 @@ Consult these guides before working on related tasks:
 - In the observatory, the ten things are about equally bright, and none of them covers another.
 - The signs round the moon are mixed, so that their places give nothing away. Only in level VIII the places are the puzzle: it returns the signs itself, as `nine`, in the order of its stars.
 - In level IV a plain line shows how far the years have gone. No marks on it: they would tell when the planets meet.
+- In level IX arrows lead out of the observatory and into the harbour of the boat. Draw nothing between the two, and nobody who walks there: the sand that falls dry says enough.
 - Every riddle is dealt at random. After changing one, or anything they share, play many deals: find the answer in the picture and the ring, never in `code`. Then check the hints up to the last one, touch, keyboard, and screens from 320px to 1920px.
 - It must be light on battery, so it only draws when there is something new to see. If something changes without a mouse or a key, call `wake()`. If a scene moves by itself, give it `moves`. If a change doesn't show in where its things are, set `L.fresh`.
 - What never changes in a riddle goes into its `ground`, which is drawn once and then copied. After changing how something is drawn, measure it in Safari and Firefox too: what is cheap in Chrome can be slow there.

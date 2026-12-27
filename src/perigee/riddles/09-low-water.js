@@ -1,7 +1,7 @@
 import { dotted } from "../dice.js";
 import { RAD, angDiff, hyp, lerp, noise2, range } from "../math.js";
 import { Still } from "../pen.js";
-import { box, contour, disc, landAt } from "../shapes.js";
+import { all, box, contour, disc, landAt, polar, poly } from "../shapes.js";
 import { NAMES } from "../signs.js";
 import { SHEET, blank, ground, riddle, thing } from "../stage.js";
 import { far, foot } from "./shared.js";
@@ -35,7 +35,11 @@ const c = 11,
     ),
   moon = disc(0, 0, 44),
   seas = [disc(-13, -13, 11), disc(14, 9, 9), disc(-6, 18, 6)],
-  [DOME, BOAT] = ["dome", "boat"].map((n) => NAMES.indexOf(n));
+  [DOME, BOAT] = ["dome", "boat"].map((n) => NAMES.indexOf(n)),
+  /** eight arrows round the middle */
+  arrows = (from, to, wide) =>
+    all(...range(0, 8).map((i) => poly([polar(from, i * 45 - wide), polar(to, i * 45), polar(from, i * 45 + wide)]))),
+  [OUT, IN] = [arrows(37, 49, 11), arrows(51, 39.5, 10)];
 
 riddle(
   "low water",
@@ -217,16 +221,23 @@ riddle(
             lines(P, 1.5, "paper");
           });
         });
-        const isle = (n, r, ...sign) =>
+        const isle = (n, r, draw) =>
           P.at(...spots[n], () => {
             P.ink(disc(0, 0, r));
             P.lift(1, disc(0, 0, r));
-            if (r > 33) P.ring(0, 0, 39, 3, "paper");
-            P.sign(...sign);
+            draw();
           });
-        isles.forEach((n, i) => isle(n, 33, signs[i], 0, 0, 46, "paper"));
-        isle(home, 44, DOME, 0, -1, 45, "paper");
-        isle(boat, 44, BOAT, 0, -1, 48, "paper", 12);
+        isles.forEach((n, i) => isle(n, 33, () => P.sign(signs[i], 0, 0, 46, "paper")));
+        // the way begins where the arrows point out, and ends where they point in
+        isle(home, 54, () => {
+          P.paper(OUT);
+          P.sign(DOME, 0, -1, 44, "paper");
+        });
+        isle(boat, 54, () => {
+          P.paper(IN);
+          P.paper(disc(0, 0, 35));
+          P.sign(BOAT, 0, 0, 46, "ink", 8);
+        });
       },
       p: [
         thing(moon, MOONS[from], {
