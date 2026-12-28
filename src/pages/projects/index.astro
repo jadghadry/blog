@@ -15,7 +15,7 @@ const projects = await getEntries("projects");
     projects.length > 0 ? (
       <ProjectTiles projects={projects} lead heading="h2" />
     ) : (
-      <Empty title="Nothing here yet">I’m still building the first one.</Empty>
+      <Empty drawing="hand" title="Nothing here yet">I’m still building the first one.</Empty>
     )
   }
 </Base>

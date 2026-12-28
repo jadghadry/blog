@@ -315,7 +315,7 @@ article > header p {
   color: var(--soft);
 }
 
-.intro p a {
+:is(.intro, .empty) p a {
   color: var(--ink);
 }
 
@@ -457,11 +457,16 @@ article > .picture {
   aspect-ratio: 4 / 3;
 }
 
-/* A page with nothing on it yet: a drawing and a few words in the middle of the screen */
+/* A page with nothing on it: a drawing and a few words in the middle of the screen */
 
 main:has(> .empty) {
   display: flex;
   flex-direction: column;
+}
+
+/* Without a title above it, the space above and below is the same. */
+main:has(> .empty:first-child) {
+  padding-block: 1.5rem;
 }
 
 .empty {
@@ -491,14 +496,27 @@ main:has(> .empty) {
   stroke-width: 3.5;
 }
 
-.empty h2 {
+.empty :is(h1, h2) {
   margin-top: 1.5rem;
   font-size: var(--heading);
 }
 
 .empty p {
+  max-width: 24rem;
   margin-top: 0.3rem;
   color: var(--soft);
+  text-wrap: balance;
+}
+
+/* Tapping right above or below the link works too. */
+.empty p a {
+  position: relative;
+}
+
+.empty p a::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem 0;
 }
 
 /* Something happens the moment a finger lands. */

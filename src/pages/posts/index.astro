@@ -13,7 +13,7 @@ const years = Object.entries(byYear).reverse();
   <header class="intro">
     <h1>Posts</h1>
   </header>
-  {years.length === 0 && <Empty title="Nothing here yet">My first post is still in my head.</Empty>}
+  {years.length === 0 && <Empty drawing="head" title="Nothing here yet">My first post is still in my head.</Empty>}
   {
     years.map(([year, posts = []]) => (
       <Section title={year}>
