@@ -48,7 +48,7 @@ Consult these guides before working on related tasks:
 - It is `src/perigee/` and `src/pages/projects/perigee.astro`. It has its own styles, colours and fonts, and none of it may load on the blog's other pages.
 - Everything is drawn and played by code: no pictures, no sound files, no packages.
 - Its answers are signs, and nine of them stand in a ring round a moon. Keep it that way: no letters, no 3 × 3 pad, no torn sheet and no trees.
-- In a wide window, a riddle's picture is on the left and its ring of signs on the right. In a tall one, the ring is below.
+- In a wide window, a riddle's ring of signs is on the left and its picture on the right. In a tall one, the ring is below.
 - Everything that can be moved must visibly do something. Nothing is there only to distract.
 - Every riddle needs a real puzzle: a rule that shows itself when one plays, and from there every step follows by thinking. Neither moving things at random nor a lazy habit, such as always taking the nearest, may show the answer.
 - The first time somebody pulls the moon near, "how to play" is written on it. After that, a small link on the title brings it back. Its words are in `perigee.astro`, and `how.js` draws the three pictures beside them. They show how one plays, and nothing that helps with a riddle.

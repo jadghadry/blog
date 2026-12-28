@@ -44,7 +44,7 @@ const outside = (w, h, dpr) => {
   return Object.assign(v, { moon, bar: [8, 2, w - 16, 44], label: [0, h - foot, w, 44] });
 };
 
-/** a riddle: its picture, and the ring of signs below it, or to the right of it where the window is wide */
+/** a riddle: its picture, and the ring of signs below it, or to the left of it where the window is wide */
 const table = (w, h, dpr) => {
   const g = clamp(Math.min(w, h) * 0.024, 10, 26),
     col = clamp(w * 0.26, 250, 380),
@@ -58,11 +58,10 @@ const table = (w, h, dpr) => {
   let sheet, mid, top, bottom, size, words;
   if (side) {
     const nw = Math.min(w - W - 3 * g, clamp(h * 0.58, 300, 600)),
-      left = (w - W - nw - g) / 2,
-      x = left + W + g, // of the ring, and of the words round it
+      x = (w - W - nw - g) / 2,
       y = (h - H) / 2,
       told = clamp(H * 0.16, 60, 120);
-    sheet = [left, y, W, H];
+    sheet = [x + nw + g, y, W, H];
     [mid, top, bottom, size] = [x + nw / 2, y + 44, y + H - told - (share ? 0 : 30), nw];
     words = { bar: [x, y - 2, nw, 44], say: [x, bottom, nw, told], label: [x, y + H - 26, nw, 26] };
   } else {
