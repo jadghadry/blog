@@ -526,6 +526,11 @@ main:has(> .empty:first-child) {
   transition: scale 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Browsers draw a moving picture a little differently. Without this, it would flicker each time it starts or stops. */
+.tiles .picture img {
+  will-change: scale;
+}
+
 .tiles > li:has(a:active) .picture {
   scale: 0.98;
 }
