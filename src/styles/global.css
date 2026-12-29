@@ -521,13 +521,12 @@ main:has(> .empty:first-child) {
 
 /* Something happens the moment a finger lands. */
 
-.picture,
-.picture img {
+.picture {
   transition: scale 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
 /*
-  Browsers draw a moving picture a little differently. Without this, it would flicker each time it starts or stops.
+  Browsers draw a moving picture a little differently. Without this, it would flicker when it's pressed.
   The first line is for Chrome, the second for Firefox.
 */
 .tiles .picture img {
@@ -544,11 +543,8 @@ main:has(> .empty:first-child) {
   opacity: 0.6;
 }
 
+/* Pictures stay still under the mouse. If one grew, Firefox would scroll the page to make up for it, and that flickers. */
 @media (hover: hover) {
-  .tiles > li:hover .picture img {
-    scale: 1.03;
-  }
-
   .rows > li:hover h3 a,
   .tiles > li:hover :is(h2, h3) a,
   :is(.links a, .contents a):hover {

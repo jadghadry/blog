@@ -37,6 +37,7 @@ Consult these guides before working on related tasks:
 - A section spans the full width: the title, the line, then the list. No second column. If there is a page with all of them, the title is the link to it and has an orange arrow beside it. No "View all".
 - An empty list and the page for wrong links show `src/components/Empty.astro`: a simple drawing, a title and a few words in the middle of the screen.
 - Every one of these pages has its own drawing: a head for the posts, a hand for the projects, a foot for wrong links. They are one set, so a new one has the same parts: one part of the body in outline with nothing inside it, a tangled thread, and the orange cursor where the thread stops.
+- Pictures stay still under the mouse; only the title gets its underline. When one grew, its fine dots flickered, and Firefox scrolled the page to make up for it.
 - Links to other sites open in a new tab, and so does Perigee. All other links stay in the same one. `targetFor` in `src/site.ts` decides.
 - Words on the site sound like Jad talking to a friend. No slogans, and no lines that explain the page, such as "Things I've built, newest first."
 - The scrollbar is slim and square, with no background, and nothing on the page moves when it appears.
